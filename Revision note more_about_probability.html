@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKCEE &amp; HKDSE Mathematics Interactive E-Book: Probability &amp; Counting (1997–2026)</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono, STIX Two Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            math: ['STIX Two Text', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- MathJax 3 Configuration & Loader -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        packages: {'[+]': ['ams', 'noerrors', 'noundefined']}
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Strict CSS Rules for MathJax SVG Compatibility & Custom UI Polish -->
+  <style>
+    mjx-container {
+      display: inline-block !important;
+      margin: 0 0.08em !important;
+      vertical-align: middle;
+    }
+    mjx-container[display="true"] {
+      display: block !important;
+      margin: 0.95rem auto !important;
+      text-align: center !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.2rem 0;
+    }
+    mjx-container svg {
+      display: inline !important;
+      max-width: none !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.65);
+    }
+
+    /* Details summary reset */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+    .dark input[type="range"] {
+      accent-color: #818cf8;
+    }
+  
+    /* Hint toggle button & panel */
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background-color: rgba(254, 243, 199, 0.75);
+      color: #92400e;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hint-btn:hover {
+      background-color: rgba(253, 230, 138, 0.95);
+    }
+    .dark .hint-btn {
+      background-color: rgba(120, 53, 15, 0.35);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+    .dark .hint-btn:hover {
+      background-color: rgba(120, 53, 15, 0.55);
+    }
+    .hint-box {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background-color: rgba(255, 251, 235, 0.85);
+      color: #78350f;
+    }
+    .dark .hint-box {
+      background-color: rgba(69, 26, 3, 0.35);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+    }
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- Sticky Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/70 dark:bg-slate-800/70">
+    <div id="readingProgress" class="h-full bg-gradient-to-r from-brand-500 via-sky-500 to-emerald-500 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-1 z-40 mx-auto max-w-[1440px] px-3 sm:px-6">
+    <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide uppercase bg-brand-600 text-white shadow-sm shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+          HKCEE &amp; HKDSE Interactive E-Book
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+          More about Probability: $P(A \cup B),\, P(B \mid A),\, P^n_r,\, C^n_r \text{ &amp; Geometric Probability}$
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Mobile TOC Toggle -->
+        <button id="mobileTocBtn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          Contents
+        </button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="themeToggleBtn" type="button" title="Toggle Dark/Light Mode" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <!-- Standalone Export HTML Download Button -->
+        <button id="exportHtmlBtn" type="button" title="Download Standalone HTML E-Book" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Export HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Container -->
+  <div class="mx-auto max-w-[1440px] px-3 sm:px-6 pt-5 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Sticky Sidebar: TOC + Formula Card + Live Practice Score Tracker -->
+      <aside id="sidebarDrawer" class="hidden lg:block lg:col-span-3 lg:sticky lg:top-20 space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">
+        <!-- Table of Contents Card -->
+        <nav id="sidebarNav" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">Table of Contents</span>
+            <span class="text-[11px] font-mono text-slate-400">1997–2026</span>
+          </div>
+          <ul class="space-y-1 text-xs font-medium">
+            <li>
+              <a href="#hero-cover" class="toc-link block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cover &amp; Syllabus Map</a>
+            </li>
+            <li>
+              <a href="#chapter-01" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 01: Revision Notes &amp; Theorems</a>
+              <ul class="pl-3 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-800">
+                <li><a href="#sec-1-1" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">1.1 Set Notation &amp; Addition Law</a></li>
+                <li><a href="#sec-1-2" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">1.2 Conditional &amp; Independent Events</a></li>
+                <li><a href="#sec-1-3" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">1.3 Permutation ($P^n_r$) &amp; Combination ($C^n_r$)</a></li>
+                <li><a href="#sec-1-4" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">1.4 Geometric Probability &amp; Expectation</a></li>
+                <li><a href="#sec-1-5" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">1.5 Tree Diagrams &amp; Two-Way Tables</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-02" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 02: Interactive Probability Labs</a>
+              <ul class="pl-3 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-800">
+                <li><a href="#tool-2-1" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">2.1 Interactive Venn Diagram &amp; Laws</a></li>
+                <li><a href="#tool-2-2" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">2.2 Conditional Urn &amp; Bayes Tree Lab</a></li>
+                <li><a href="#tool-2-3" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">2.3 $P^n_r$ vs. $C^n_r$ &amp; Committee Lab</a></li>
+                <li><a href="#tool-2-4" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">2.4 Geometric Dartboard &amp; Monte Carlo</a></li>
+                <li><a href="#tool-2-5" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400">2.5 Markov Game &amp; Repeated Trials</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-03" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 03: Graded Examples &amp; Practice</a>
+            </li>
+            <li>
+              <a href="#chapter-04" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 04: Conventional Bank (1997–2026)</a>
+            </li>
+            <li>
+              <a href="#chapter-05" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 05: Paper 2 MCQs (1997–2026)</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Quick Formula Reference Card -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-brand-50/80 to-sky-50/70 dark:from-slate-900 dark:to-slate-900 p-4 shadow-sm">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">Quick Formula Sheet</h2>
+          </div>
+          <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Addition:</span>
+              $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Conditional:</span>
+              $P(B \mid A) = \dfrac{P(A \cap B)}{P(A)}$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Independent:</span>
+              $P(A \cap B) = P(A) \cdot P(B)$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Counting:</span>
+              $P^n_r = \dfrac{n!}{(n-r)!},\; C^n_r = \dfrac{n!}{r!(n-r)!}$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Expected Val:</span>
+              $E(X) = \sum x_i P(X = x_i)$
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Practice Score Tracker -->
+        <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Live Practice Score</span>
+            <span id="globalPercentDisplay" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">0%</span>
+          </div>
+          <div class="flex items-baseline justify-between my-1">
+            <div id="globalScoreDisplay" class="text-2xl font-extrabold font-mono text-slate-900 dark:text-white">0 / 0</div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Concept Checks + P2 MCQs</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-2">
+            <div id="globalScoreBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <button id="resetAllQuizzesBtn" type="button" class="mt-3 w-full py-1.5 px-3 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition">
+            Reset All Quiz Answers
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Textbook Content Stream -->
+      <main class="lg:col-span-9 space-y-10 min-w-0">
+
+        <!-- HERO COVER BANNER -->
+        <section id="hero-cover" class="relative overflow-hidden rounded-3xl border border-brand-200/70 dark:border-brand-900/60 bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+          <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#818cf8 1px, transparent 1px); background-size: 22px 22px;"></div>
+
+          <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+            <div class="xl:col-span-7 space-y-4">
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/25 border border-brand-400/40 text-brand-200">
+                  HKCEE &amp; HKDSE Compulsory Part • Data Handling Strand
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">
+                  Past Papers 1997–2026 (30 Years)
+                </span>
+              </div>
+
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                More about Probability: <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-sky-300 to-emerald-300">Set Laws, Conditional Probability, $P^n_r$ &amp; $C^n_r$, and Geometric Probability</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                A complete interactive digital textbook bridging HKCEE (1997–2011) and HKDSE (2012–2026) Mathematics. Master set-theoretic probability laws, conditional urn models, permutation &amp; combination counting, and geometric probability with 5 interactive labs, graded examples, and 30 years of year-by-year past paper questions.
+              </p>
+
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <a href="#chapter-01" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-md transition">
+                  Start Ch 01: Revision Notes
+                </a>
+                <a href="#chapter-02" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition">
+                  Launch Interactive Labs
+                </a>
+                <a href="#chapter-04" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600/90 hover:bg-emerald-500 text-white shadow-md transition">
+                  1997–2026 Exam Archive
+                </a>
+              </div>
+            </div>
+
+            <!-- Decorative SVG Venn Diagram & Probability Tree Motif -->
+            <div class="xl:col-span-5">
+              <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4 backdrop-blur-sm shadow-inner">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                  <span>Sample Space $S$ &amp; Conditional Tree</span>
+                  <span class="text-emerald-400">$P(A \cap B) = P(A)P(B \mid A)$</span>
+                </div>
+                <svg viewBox="0 0 420 220" class="w-full h-auto" aria-label="Decorative Venn Diagram and Probability Tree">
+                  <!-- Sample Space Box -->
+                  <rect x="14" y="14" width="215" height="192" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+                  <text x="26" y="34" fill="#94a3b8" font-size="13" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold">S</text>
+
+                  <!-- Event A Circle -->
+                  <circle cx="96" cy="112" r="56" fill="#6366f1" fill-opacity="0.32" stroke="#818cf8" stroke-width="2.2" />
+                  <!-- Event B Circle -->
+                  <circle cx="150" cy="112" r="56" fill="#10b981" fill-opacity="0.30" stroke="#34d399" stroke-width="2.2" />
+
+                  <text x="72" y="116" fill="#c7d2fe" font-size="14" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" text-anchor="middle">A</text>
+                  <text x="174" y="116" fill="#a7f3d0" font-size="14" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" text-anchor="middle">B</text>
+                  <text x="123" y="116" fill="#ffffff" font-size="11.5" font-family="STIX Two Text, serif" font-weight="bold" text-anchor="middle"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+                  <text x="121" y="192" fill="#94a3b8" font-size="10.5" font-family="STIX Two Text, serif" text-anchor="middle"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">A</tspan> ∪ <tspan font-style="italic">B</tspan>) = <tspan font-style="italic">P</tspan>(<tspan font-style="italic">A</tspan>) + <tspan font-style="italic">P</tspan>(<tspan font-style="italic">B</tspan>) − <tspan font-style="italic">P</tspan>(<tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan>)</text>
+
+                  <!-- Mini Probability Tree on Right -->
+                  <circle cx="255" cy="110" r="4" fill="#38bdf8" />
+                  <line x1="255" y1="110" x2="315" y2="62" stroke="#818cf8" stroke-width="2" />
+                  <line x1="255" y1="110" x2="315" y2="158" stroke="#64748b" stroke-width="2" />
+                  <circle cx="315" cy="62" r="4" fill="#818cf8" />
+                  <circle cx="315" cy="158" r="4" fill="#64748b" />
+                  <text x="278" y="76" fill="#a5b4fc" font-size="11" font-family="STIX Two Text, serif" font-style="italic">P(A)</text>
+                  <text x="278" y="148" fill="#94a3b8" font-size="11" font-family="STIX Two Text, serif" font-style="italic">P(A')</text>
+
+                  <line x1="315" y1="62" x2="385" y2="36" stroke="#34d399" stroke-width="2" />
+                  <line x1="315" y1="62" x2="385" y2="86" stroke="#f59e0b" stroke-width="1.6" />
+                  <text x="396" y="40" fill="#6ee7b7" font-size="11" font-family="STIX Two Text, serif" font-style="italic">B</text>
+                  <text x="396" y="90" fill="#fcd34d" font-size="11" font-family="STIX Two Text, serif" font-style="italic">B'</text>
+                  <text x="348" y="42" fill="#6ee7b7" font-size="10" font-family="STIX Two Text, serif" font-style="italic">P(B|A)</text>
+
+                  <line x1="315" y1="158" x2="385" y2="134" stroke="#34d399" stroke-width="1.6" />
+                  <line x1="315" y1="158" x2="385" y2="184" stroke="#64748b" stroke-width="1.6" />
+                  <text x="396" y="138" fill="#6ee7b7" font-size="11" font-family="STIX Two Text, serif" font-style="italic">B</text>
+                  <text x="396" y="188" fill="#94a3b8" font-size="11" font-family="STIX Two Text, serif" font-style="italic">B'</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 01: REVISION NOTES & CORE PROBABILITY THEOREMS                -->
+        <!-- ===================================================================== -->
+        <section id="chapter-01" class="space-y-6">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-brand-600 text-white">Chapter 01</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Revision Notes &amp; Core Probability Theorems</h2>
+          </div>
+
+          <!-- 1.1 Set Notation & Addition Law -->
+          <article id="sec-1-1" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.1 Sample Space, Set Operations &amp; The Addition Law of Probability</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Axioms &amp; Venn Diagrams</span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Let $S$ be the <strong>sample space</strong> of all equally likely outcomes of an experiment, and let $A, B \subseteq S$ be two events. For any event $A$, $0 \le P(A) = \dfrac{n(A)}{n(S)} \le 1$, where $P(\emptyset) = 0$ and $P(S) = 1$.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">1. Addition Law (General)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Probability that <strong>at least one</strong> of $A$ or $B$ occurs ($A \cup B$):</p>
+                <div class="text-sm">$$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Subtract $P(A \cap B)$ to avoid double-counting the overlap.</p>
+              </div>
+
+              <div class="rounded-2xl border border-emerald-100 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">2. Mutually Exclusive Events</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Events $A$ and $B$ cannot occur simultaneously ($A \cap B = \emptyset \implies P(A \cap B) = 0$):</p>
+                <div class="text-sm">$$P(A \cup B) = P(A) + P(B)$$</div>
+                <p class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">Caution: Mutually exclusive $\neq$ Independent!</p>
+              </div>
+
+              <div class="rounded-2xl border border-amber-100 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 p-4 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">3. Complementary &amp; De Morgan's Laws</div>
+                <div class="text-xs sm:text-sm space-y-1">
+                  <div>$$P(A') = 1 - P(A)$$</div>
+                  <div>$$P(A' \cap B') = 1 - P(A \cup B)$$</div>
+                  <div>$$P(A' \cup B') = 1 - P(A \cap B)$$</div>
+                </div>
+                <p class="text-[11px] text-amber-700 dark:text-amber-400 font-medium">"At least one" $= 1 - P(\text{none})$.</p>
+              </div>
+            </div>
+
+            <!-- Venn Diagram Set Partition SVG -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Four Disjoint Regions of Two Events $A$ and $B$ in Sample Space $S$</h4>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Sum of all 4 regions $= 1$</span>
+              </div>
+              <svg viewBox="0 0 760 195" class="w-full h-auto" role="img" aria-label="Venn diagram showing 4 disjoint probability regions">
+                <!-- Panel 1: Main 4-region Venn -->
+                <g transform="translate(10, 8)">
+                  <rect x="0" y="0" width="350" height="178" rx="14" fill="currentColor" class="text-white dark:text-slate-900" stroke="#94a3b8" stroke-opacity="0.4" />
+                  <text x="16" y="24" font-size="13" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" fill="#64748b">S</text>
+                  <circle cx="135" cy="92" r="58" fill="#6366f1" fill-opacity="0.2" stroke="#4f46e5" stroke-width="2.2" />
+                  <circle cx="205" cy="92" r="58" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="2.2" />
+                  <text x="102" y="96" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#4338ca"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B'</tspan></text>
+                  <text x="170" y="96" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#0f172a" class="dark:fill-white"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+                  <text x="238" y="96" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#047857"><tspan font-style="italic">A'</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+                  <text x="296" y="162" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#64748b"><tspan font-style="italic">A'</tspan> ∩ <tspan font-style="italic">B'</tspan></text>
+                </g>
+
+                <!-- Panel 2: Mutually Exclusive vs Independent Visual Contrast -->
+                <g transform="translate(380, 8)">
+                  <rect x="0" y="0" width="370" height="178" rx="14" fill="currentColor" class="text-white dark:text-slate-900" stroke="#94a3b8" stroke-opacity="0.4" />
+                  <text x="185" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#4f46e5">Mutually Exclusive Events (Disjoint Circles)</text>
+                  <circle cx="115" cy="88" r="44" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-width="2" />
+                  <circle cx="255" cy="88" r="44" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="2" />
+                  <text x="115" y="92" text-anchor="middle" font-size="13" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" fill="#dc2626">A</text>
+                  <text x="255" y="92" text-anchor="middle" font-size="13" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" fill="#2563eb">B</text>
+                  <text x="185" y="152" text-anchor="middle" font-size="11.5" font-family="STIX Two Text, serif" fill="#64748b"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan>) = 0  ⇒  <tspan font-style="italic">P</tspan>(<tspan font-style="italic">B</tspan> | <tspan font-style="italic">A</tspan>) = 0</text>
+                  <text x="185" y="168" text-anchor="middle" font-size="10.5" fill="#e11d48" font-weight="bold">If P(A) &gt; 0 and P(B) &gt; 0, disjoint events are NEVER independent!</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 1.2 Conditional Probability & Independent Events -->
+          <article id="sec-1-2" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.2 Conditional Probability, Multiplication Law &amp; Independence</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Reduced Sample Space</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Conditional Probability &amp; Multiplication Law</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">The probability of event $B$ occurring given that event $A$ has already occurred ($P(A) > 0$) is:</p>
+                <div class="text-sm">$$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{n(A \cap B)}{n(A)}$$</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Rearranging yields the <strong>General Multiplication Law</strong>:</p>
+                <div class="text-sm">$$P(A \cap B) = P(A) \cdot P(B \mid A) = P(B) \cdot P(A \mid B)$$</div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Independent Events &amp; Law of Total Probability</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Events $A$ and $B$ are <strong>independent</strong> if the occurrence of $A$ does not alter the probability of $B$:</p>
+                <div class="text-sm">$$P(B \mid A) = P(B) \iff P(A \cap B) = P(A) \cdot P(B)$$</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Law of Total Probability &amp; Bayes' Theorem:</strong></p>
+                <div class="text-xs sm:text-sm">$$P(B) = P(A)P(B \mid A) + P(A')P(B \mid A'), \quad P(A \mid B) = \frac{P(A)P(B \mid A)}{P(B)}$$</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.3 Permutation & Combination -->
+          <article id="sec-1-3" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.3 Counting Principles: Permutation ($P^n_r$) &amp; Combination ($C^n_r$)</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">High-Yield DSE Paper 1 &amp; 2</span>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              When outcomes are equally likely, $P(E) = \dfrac{\text{Number of favourable arrangements/selections}}{\text{Total number of arrangements/selections}}$. Deciding between $P^n_r$ and $C^n_r$ hinges on whether <strong>order matters</strong>.
+            </p>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700">
+                    <th class="p-3 font-bold">Technique</th>
+                    <th class="p-3 font-bold">Formula</th>
+                    <th class="p-3 font-bold">Order Matters?</th>
+                    <th class="p-3 font-bold text-brand-700 dark:text-brand-300">Classic HKCEE / HKDSE Scenario</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr>
+                    <td class="p-3 font-semibold">Permutation ($P^n_r$)</td>
+                    <td class="p-3 font-mono">$P^n_r = \dfrac{n!}{(n-r)!}$</td>
+                    <td class="p-3 font-bold text-rose-600 dark:text-rose-400">YES (Line-ups / Codes)</td>
+                    <td class="p-3">Arranging $r$ people in a row, forming $r$-digit numbers, assigning distinct posts (President, Secretary).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Combination ($C^n_r$)</td>
+                    <td class="p-3 font-mono">$C^n_r = \dfrac{n!}{r!(n-r)!}$</td>
+                    <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">NO (Subsets / Teams)</td>
+                    <td class="p-3">Forming a committee of $r$ members, drawing $r$ balls simultaneously, choosing lottery numbers.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Grouping / Adjacent</td>
+                    <td class="p-3 font-mono">$(n-k+1)! \times k!$</td>
+                    <td class="p-3 font-bold text-indigo-600 dark:text-indigo-400">YES ("Side-by-side")</td>
+                    <td class="p-3">$k$ specific people must stand together: bundle them as $1$ super-unit, then permute internally by $k!$.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Insertion Method</td>
+                    <td class="p-3 font-mono">$m! \times P^{m+1}_k$</td>
+                    <td class="p-3 font-bold text-amber-600 dark:text-amber-400">YES ("No two adjacent")</td>
+                    <td class="p-3">Arrange $m$ neutral items first ($m!$), creating $m+1$ gaps; insert $k$ restricted items into $k$ gaps ($P^{m+1}_k$).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 1.4 Geometric Probability & Expected Value -->
+          <article id="sec-1-4" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.4 Geometric Probability &amp; Expected Value ($E(X)$)</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Continuous Regions &amp; Fair Games</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-brand-100 dark:border-brand-900/50 bg-brand-50/40 dark:bg-brand-950/20 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-brand-800 dark:text-brand-300">Geometric Probability (Length, Area, Angle)</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  When a point is chosen uniformly at random inside a continuous region $\Omega$, the probability of landing inside a target subregion $R \subseteq \Omega$ is:
+                </p>
+                <div class="text-sm">$$P(R) = \frac{\text{Measure}(R)}{\text{Measure}(\Omega)} = \frac{\text{Area}(R)}{\text{Area}(\Omega)} = \frac{\theta}{360^\circ}$$</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Frequently tested with concentric circles ($\pi r^2$), inscribed squares, sector angles, and coordinate inequalities ($x + y \le k$).</p>
+              </div>
+
+              <div class="rounded-2xl border border-sky-100 dark:border-sky-900/50 bg-sky-50/40 dark:bg-sky-950/20 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-sky-800 dark:text-sky-300">Expected Value &amp; Fair Game Criterion</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  If a random variable $X$ takes values $x_1, x_2, \dots, x_k$ with probabilities $p_1, p_2, \dots, p_k$ ($\sum p_i = 1$):
+                </p>
+                <div class="text-sm">$$E(X) = \sum_{i=1}^{k} x_i p_i = x_1 p_1 + x_2 p_2 + \dots + x_k p_k$$</div>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+                  <li><strong>Net Gain:</strong> $\text{Net Gain} = \text{Prize} - \text{Entry Fee}$.</li>
+                  <li><strong>Fair Game:</strong> $E(\text{Net Gain}) = 0 \iff E(\text{Prize}) = \text{Entry Fee}$.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.5 Tree Diagrams, Two-Way Tables & Repeated Trials -->
+          <article id="sec-1-5" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.5 Multi-Stage Tree Diagrams, Two-Way Tables &amp; Repeated Trials</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">With vs. Without Replacement</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4 space-y-1.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">1. Binomial Trials ($n$ Independent)</div>
+                <p class="text-xs text-slate-700 dark:text-slate-300">
+                  In $n$ independent trials with constant success probability $p$ and failure $q = 1-p$, the probability of obtaining <strong>exactly $r$ successes</strong> is:
+                </p>
+                <div class="text-xs sm:text-sm">$$P(X = r) = C^n_r \, p^r (1-p)^{n-r}$$</div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4 space-y-1.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. Hypergeometric (Without Replacement)</div>
+                <p class="text-xs text-slate-700 dark:text-slate-300">
+                  Drawing $n$ items simultaneously from $M$ target items and $N-M$ other items:
+                </p>
+                <div class="text-xs sm:text-sm">$$P(X = r) = \frac{C^M_r \cdot C^{N-M}_{n-r}}{C^N_n}$$</div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4 space-y-1.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">3. First-Success Infinite Series</div>
+                <p class="text-xs text-slate-700 dark:text-slate-300">
+                  Two players $A$ and $B$ take turns (success prob. $p_A, p_B$). Sum the infinite geometric series $S_\infty = \frac{a}{1-r}$:
+                </p>
+                <div class="text-xs sm:text-sm">$$P(A \text{ wins}) = \frac{p_A}{1 - (1-p_A)(1-p_B)}$$</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 02: INTERACTIVE PROBABILITY EXPLORATION LABS                  -->
+        <!-- ===================================================================== -->
+        <section id="chapter-02" class="space-y-8">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white">Chapter 02</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Interactive Probability Exploration Labs</h2>
+          </div>
+
+          <!-- ------------------------------------------------------------------- -->
+          <!-- INTERACTIVE LAB 2.1: VENN DIAGRAM & SET PROBABILITY CALCULATOR      -->
+          <!-- ------------------------------------------------------------------- -->
+          <div id="tool-2-1" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.1</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Interactive Venn Diagram, Independence &amp; Set Laws Explorer</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setProbLab1Preset('independent')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-emerald-900/50 text-slate-700 dark:text-slate-200 transition">Independent Events</button>
+                <button type="button" onclick="setProbLab1Preset('disjoint')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-rose-100 dark:bg-slate-800 dark:hover:bg-rose-900/50 text-slate-700 dark:text-slate-200 transition">Mutually Exclusive</button>
+                <button type="button" onclick="setProbLab1Preset('general')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-brand-900/50 text-slate-700 dark:text-slate-200 transition">General Overlap</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>$P(A)$:</span>
+                      <span id="plab1PAVal" class="font-mono text-indigo-600 dark:text-indigo-400">0.50</span>
+                    </div>
+                    <input id="plab1PA" type="range" min="0.10" max="0.80" step="0.05" value="0.50" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>$P(B)$:</span>
+                      <span id="plab1PBVal" class="font-mono text-emerald-600 dark:text-emerald-400">0.40</span>
+                    </div>
+                    <input id="plab1PB" type="range" min="0.10" max="0.80" step="0.05" value="0.40" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>$P(A \cap B)$ (clamped to valid bounds):</span>
+                      <span id="plab1PABVal" class="font-mono text-amber-600 dark:text-amber-400">0.20</span>
+                    </div>
+                    <input id="plab1PAB" type="range" min="0.00" max="0.80" step="0.02" value="0.20" class="w-full" />
+                  </div>
+                  <div>
+                    <label for="plab1Highlight" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Highlight Target Set Region:</label>
+                    <select id="plab1Highlight" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-semibold">
+                      <option value="union">$A \cup B$ (At least one occurs)</option>
+                      <option value="inter">$A \cap B$ (Both occur)</option>
+                      <option value="onlyA">$A \cap B'$ (Only A occurs)</option>
+                      <option value="neither">$A' \cap B'$ (Neither occurs)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Live Calculated Outputs -->
+                <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5">
+                    <div class="text-[11px] text-slate-500 font-sans">$P(A \cup B)$</div>
+                    <div id="plab1UnionOut" class="text-sm font-extrabold text-brand-600 dark:text-brand-400">0.70</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5">
+                    <div class="text-[11px] text-slate-500 font-sans">$P(A' \cap B')$</div>
+                    <div id="plab1NeitherOut" class="text-sm font-extrabold text-slate-800 dark:text-slate-200">0.30</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5">
+                    <div class="text-[11px] text-slate-500 font-sans">$P(B \mid A)$</div>
+                    <div id="plab1CondBAOut" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0.40</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5">
+                    <div class="text-[11px] text-slate-500 font-sans">$P(A \mid B)$</div>
+                    <div id="plab1CondABOut" class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">0.50</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Venn Diagram SVG -->
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Live Venn Diagram Partition</span>
+                  <span id="plab1StatusBadge" class="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Independent: P(A∩B) = P(A)P(B)</span>
+                </div>
+                <svg id="plab1Svg" viewBox="0 0 560 250" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Embedded Concept Check 2.1 -->
+            <div class="rounded-2xl border-2 border-brand-200 dark:border-brand-900/70 bg-brand-50/40 dark:bg-brand-950/20 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">Concept Check 2.1 • Set &amp; Independence Laws</span>
+                <span class="text-xs font-mono text-slate-500">2 Questions</span>
+              </div>
+              <div id="cc-2-1-container" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- ------------------------------------------------------------------- -->
+          <!-- INTERACTIVE LAB 2.2: CONDITIONAL URN & BAYES TREE SIMULATOR         -->
+          <!-- ------------------------------------------------------------------- -->
+          <div id="tool-2-2" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.2</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Conditional Probability Urn &amp; Bayes' Theorem Tree Lab</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">2-Draw Tree &amp; Reverse Probability</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="plab2Red" class="block text-xs font-bold text-rose-600 dark:text-rose-400 mb-1">Red Balls ($R$):</label>
+                      <input id="plab2Red" type="number" min="1" max="15" value="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm font-mono" />
+                    </div>
+                    <div>
+                      <label for="plab2Blue" class="block text-xs font-bold text-sky-600 dark:text-sky-400 mb-1">Blue Balls ($B$):</label>
+                      <input id="plab2Blue" type="number" min="1" max="15" value="6" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm font-mono" />
+                    </div>
+                  </div>
+                  <div class="flex gap-3 pt-1">
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                      <input type="radio" name="plab2Mode" value="without" checked class="text-brand-600" />
+                      <span>Without Replacement</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                      <input type="radio" name="plab2Mode" value="with" class="text-brand-600" />
+                      <span>With Replacement</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Live Joint & Conditional Results -->
+                <div id="plab2ResultsBox" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 p-3.5 text-xs space-y-2"></div>
+              </div>
+
+              <!-- Dynamic Probability Tree SVG -->
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">2-Stage Probability Tree Diagram</span>
+                  <span id="plab2ModeBadge" class="px-2 py-0.5 rounded-full font-mono text-[11px] bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Dependent Draws</span>
+                </div>
+                <svg id="plab2Svg" viewBox="0 0 600 265" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Embedded Concept Check 2.2 -->
+            <div class="rounded-2xl border-2 border-brand-200 dark:border-brand-900/70 bg-brand-50/40 dark:bg-brand-950/20 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">Concept Check 2.2 • Conditional &amp; Bayes Mastery</span>
+                <span class="text-xs font-mono text-slate-500">2 Questions</span>
+              </div>
+              <div id="cc-2-2-container" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- ------------------------------------------------------------------- -->
+          <!-- INTERACTIVE LAB 2.3: PERMUTATION vs COMBINATION & COMMITTEE LAB     -->
+          <!-- ------------------------------------------------------------------- -->
+          <div id="tool-2-3" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.3</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Permutation ($P^n_r$) vs. Combination ($C^n_r$) &amp; Committee Probability Lab</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Hypergeometric Selection</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label for="plab3Boys" class="block text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mb-1">Boys ($B$):</label>
+                      <input id="plab3Boys" type="number" min="1" max="12" value="6" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-sm font-mono" />
+                    </div>
+                    <div>
+                      <label for="plab3Girls" class="block text-[11px] font-bold text-rose-600 dark:text-rose-400 mb-1">Girls ($G$):</label>
+                      <input id="plab3Girls" type="number" min="1" max="12" value="5" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-sm font-mono" />
+                    </div>
+                    <div>
+                      <label for="plab3SelectR" class="block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">Choose ($r$):</label>
+                      <input id="plab3SelectR" type="number" min="1" max="10" value="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-sm font-mono" />
+                    </div>
+                  </div>
+                  <div id="plab3CountingCompare" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 text-xs space-y-1"></div>
+                </div>
+              </div>
+
+              <!-- Bar Chart of Committee Composition Probabilities -->
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Exact Probability Distribution of Girls Selected ($k = 0, 1, \dots, r$)</span>
+                  <span id="plab3AtLeastOneBadge" class="px-2 py-0.5 rounded-full font-mono text-[11px] bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300"></span>
+                </div>
+                <svg id="plab3Svg" viewBox="0 0 600 235" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Embedded Concept Check 2.3 -->
+            <div class="rounded-2xl border-2 border-brand-200 dark:border-brand-900/70 bg-brand-50/40 dark:bg-brand-950/20 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">Concept Check 2.3 • Counting &amp; Queue Arrangements</span>
+                <span class="text-xs font-mono text-slate-500">2 Questions</span>
+              </div>
+              <div id="cc-2-3-container" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- ------------------------------------------------------------------- -->
+          <!-- INTERACTIVE LAB 2.4: GEOMETRIC PROBABILITY & MONTE CARLO DARTBOARD  -->
+          <!-- ------------------------------------------------------------------- -->
+          <div id="tool-2-4" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.4</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Geometric Probability &amp; Monte Carlo Simulation Lab</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="throwDartsLab4(50)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white transition">+ Throw 50 Darts</button>
+                <button type="button" onclick="throwDartsLab4(500)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">+ Throw 500 Darts</button>
+                <button type="button" onclick="resetDartsLab4()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Clear Darts</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <label for="plab4Shape" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Geometric Target Region:</label>
+                    <select id="plab4Shape" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold">
+                      <option value="circle_in_square">Inscribed Circle inside Square ($P = \pi / 4 \approx 78.54\%$)</option>
+                      <option value="concentric_bullseye">Concentric Bullseye ($r_1 : R = 1 : 2 \implies P = 1/4 = 25\%$)</option>
+                      <option value="triangle_in_square">Inscribed Diamond / Rotated Square ($P = 1/2 = 50\%$)</option>
+                    </select>
+                  </div>
+                  <div id="plab4FormulaInfo" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1"></div>
+                  <div class="grid grid-cols-2 gap-2 text-center font-mono">
+                    <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900/50 p-2.5">
+                      <div class="text-[11px] font-sans text-indigo-600 dark:text-indigo-400">Theoretical $P$</div>
+                      <div id="plab4TheoOut" class="text-base font-extrabold">78.54%</div>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 p-2.5">
+                      <div class="text-[11px] font-sans text-emerald-600 dark:text-emerald-400">Experimental $\hat{p}$</div>
+                      <div id="plab4ExpOut" class="text-base font-extrabold">— (0 darts)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Geometric Target SVG Canvas -->
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 flex flex-col items-center">
+                <svg id="plab4Svg" viewBox="0 0 320 320" class="w-full max-w-[300px] h-auto"></svg>
+                <div class="text-[11px] font-mono text-slate-500 mt-2">Law of Large Numbers: As $N \to \infty$, experimental relative frequency $\to$ exact geometric area ratio.</div>
+              </div>
+            </div>
+
+            <!-- Embedded Concept Check 2.4 -->
+            <div class="rounded-2xl border-2 border-brand-200 dark:border-brand-900/70 bg-brand-50/40 dark:bg-brand-950/20 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">Concept Check 2.4 • Geometric Probability</span>
+                <span class="text-xs font-mono text-slate-500">2 Questions</span>
+              </div>
+              <div id="cc-2-4-container" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- ------------------------------------------------------------------- -->
+          <!-- INTERACTIVE LAB 2.5: REPEATED TRIALS, EXPECTED VALUE & TURN GAMES   -->
+          <!-- ------------------------------------------------------------------- -->
+          <div id="tool-2-5" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.5</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Repeated Binomial Trials &amp; Alternating Turn-Based Game Explorer</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">$C^n_r p^r(1-p)^{n-r}$ &amp; $S_\infty$</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Number of Independent Trials ($n$):</span>
+                      <span id="plab5NVal" class="font-mono text-brand-600 dark:text-brand-400">n = 6</span>
+                    </div>
+                    <input id="plab5N" type="range" min="2" max="12" step="1" value="6" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Single-Trial Success Probability ($p$):</span>
+                      <span id="plab5PVal" class="font-mono text-emerald-600 dark:text-emerald-400">p = 0.30</span>
+                    </div>
+                    <input id="plab5P" type="range" min="0.10" max="0.90" step="0.05" value="0.30" class="w-full" />
+                  </div>
+                  <div id="plab5SummaryBox" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1.5"></div>
+                </div>
+              </div>
+
+              <!-- Binomial Probability Distribution SVG -->
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Binomial Distribution $P(X = r) = C^n_r p^r (1-p)^{n-r}$</span>
+                  <span id="plab5ExpBadge" class="px-2.5 py-0.5 rounded-full font-mono text-[11px] bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">$E(X) = np = 1.80$</span>
+                </div>
+                <svg id="plab5Svg" viewBox="0 0 600 245" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Embedded Concept Check 2.5 -->
+            <div class="rounded-2xl border-2 border-brand-200 dark:border-brand-900/70 bg-brand-50/40 dark:bg-brand-950/20 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">Concept Check 2.5 • Repeated Trials &amp; Expected Value</span>
+                <span class="text-xs font-mono text-slate-500">2 Questions</span>
+              </div>
+              <div id="cc-2-5-container" class="space-y-4"></div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 03: GRADED EXAMPLES & PRACTICE EXERCISES                      -->
+        <!-- ===================================================================== -->
+        <section id="chapter-03" class="space-y-6">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white">Chapter 03</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Graded Worked Examples &amp; Practice Exercises</h2>
+          </div>
+
+          <!-- 4 Graded Worked Examples -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Example 1: Level 1 Foundation -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Example 1 • Level 1 Foundation</span>
+                <span class="text-xs font-mono text-slate-400">Set Laws &amp; Venn</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                In a class of $40$ students, $24$ study Economics ($E$), $18$ study Geography ($G$), and $8$ study neither subject. A student is selected at random. Find the probability that the student studies: (a) both Economics and Geography; (b) Economics given that the student studies Geography.
+              </p>
+              <div>
+                <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                <div class="hint-box hidden">Use the inclusion-exclusion formula $n(E \cup G) = n(E) + n(G) - n(E \cap G)$ with $n(E \cup G) = 40 - 8 = 32$. For part (b), restrict the denominator to $n(G) = 18$.</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-brand-600 dark:text-brand-400">Step-by-Step Solution:</div>
+                <p><strong>(a)</strong> Number studying at least one subject: $n(E \cup G) = 40 - 8 = 32$.</p>
+                <p>By inclusion-exclusion: $n(E \cap G) = 24 + 18 - 32 = 10$. Thus $P(E \cap G) = \dfrac{10}{40} = \mathbf{\dfrac{1}{4}}$.</p>
+                <p><strong>(b)</strong> Using the reduced sample space of $18$ Geography students:
+                  $$P(E \mid G) = \frac{n(E \cap G)}{n(G)} = \frac{10}{18} = \mathbf{\frac{5}{9}}$$
+                </p>
+              </div>
+            </div>
+
+            <!-- Example 2: Level 2 Intermediate -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Example 2 • Level 2 Intermediate</span>
+                <span class="text-xs font-mono text-slate-400">Geometric Sector</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                The figure shows a circular dartboard of radius $12\text{ cm}$ containing a concentric inner circle of radius $6\text{ cm}$ divided into sectors. A dart hits the board uniformly at random. Find the probability that it lands in the shaded annulus sector of central angle $120^\circ$.
+              </p>
+              <!-- Crisp SVG Geometric Dartboard -->
+              <svg viewBox="0 0 240 130" class="w-full max-w-[230px] mx-auto h-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1.5">
+                <circle cx="120" cy="65" r="54" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+                <!-- 120 degree shaded annulus sector -->
+                <path d="M 120 65 L 174 65 A 54 54 0 0 0 93 18.2 Z" fill="#6366f1" fill-opacity="0.55" stroke="#4338ca" stroke-width="1.5" />
+                <circle cx="120" cy="65" r="27" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8" />
+                <text x="148" y="42" font-size="10" font-weight="bold" fill="#312e81">120°</text>
+                <text x="120" y="69" text-anchor="middle" font-size="9" font-family="STIX Two Text, serif" fill="#4f46e5"><tspan font-style="italic">r</tspan>=6</text>
+              </svg>
+              <div>
+                <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                <div class="hint-box hidden">Find the area of the full outer annulus $\pi(R^2 - r^2)$, multiply by the sector fraction $\dfrac{120^\circ}{360^\circ}$, and divide by the total board area $\pi R^2$.</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-brand-600 dark:text-brand-400">Step-by-Step Solution:</div>
+                <p>Shaded area $= \dfrac{120^\circ}{360^\circ} \times \pi(12^2 - 6^2) = \dfrac{1}{3}\pi(144 - 36) = 36\pi\text{ cm}^2$.</p>
+                <p>Total board area $= \pi(12^2) = 144\pi\text{ cm}^2$. Hence $P(\text{Shaded}) = \dfrac{36\pi}{144\pi} = \mathbf{\dfrac{1}{4}}$.</p>
+              </div>
+            </div>
+
+            <!-- Example 3: Level 3 Advanced -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Example 3 • Level 3 Advanced</span>
+                <span class="text-xs font-mono text-slate-400">Queue &amp; Insertion</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                $5$ boys and $3$ girls are arranged in a straight row at random. Find the probability that: (a) all $3$ girls stand next to one another; (b) no two girls stand next to one another.
+              </p>
+              <div>
+                <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                <div class="hint-box hidden">For (a), treat the $3$ girls as $1$ single block ($6$ units total) and multiply by $3!$ internal permutations. For (b), arrange the $5$ boys first to create $6$ gaps for the $3$ girls ($P^6_3$).</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-brand-600 dark:text-brand-400">Step-by-Step Solution:</div>
+                <p>Total unrestricted arrangements $= 8! = 40320$.</p>
+                <p><strong>(a) Grouping method:</strong> Bundle the $3$ girls as $1$ unit with the $5$ boys ($6$ units total):
+                  $$P(\text{girls together}) = \frac{6! \times 3!}{8!} = \frac{6}{8 \times 7} = \mathbf{\frac{3}{28}}$$
+                </p>
+                <p><strong>(b) Insertion method:</strong> Arrange the $5$ boys first ($5!$), creating $6$ gaps for the $3$ girls ($P^6_3$):
+                  $$P(\text{no two girls adjacent}) = \frac{5! \times P^6_3}{8!} = \frac{6 \times 5 \times 4}{8 \times 7 \times 6} = \mathbf{\frac{5}{14}}$$
+                </p>
+              </div>
+            </div>
+
+            <!-- Example 4: Level 4 DSE Mastery -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Example 4 • Level 4 DSE Mastery</span>
+                <span class="text-xs font-mono text-slate-400">Bayes &amp; Turn Game</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                Bag $X$ contains $3$ gold and $2$ silver coins; Bag $Y$ contains $1$ gold and $4$ silver coins. A fair die is thrown: if a prime number ($2, 3, 5$) shows, a coin is drawn from Bag $X$; otherwise from Bag $Y$. Given that a gold coin is drawn, find the probability that it came from Bag $X$.
+              </p>
+              <div>
+                <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                <div class="hint-box hidden">First compute the total probability $P(G) = P(X)P(G \mid X) + P(Y)P(G \mid Y)$ using the Law of Total Probability, then apply $P(X \mid G) = \dfrac{P(X \cap G)}{P(G)}$.</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-brand-600 dark:text-brand-400">Step-by-Step Solution:</div>
+                <p>$P(X) = \dfrac{3}{6} = \dfrac{1}{2}$ and $P(Y) = \dfrac{1}{2}$.</p>
+                <p>Total probability of drawing a gold coin ($G$):
+                  $$P(G) = \frac{1}{2}\left(\frac{3}{5}\right) + \frac{1}{2}\left(\frac{1}{5}\right) = \frac{3}{10} + \frac{1}{10} = \frac{4}{10}$$
+                </p>
+                <p>By Bayes' Theorem:
+                  $$P(X \mid G) = \frac{P(X \cap G)}{P(G)} = \frac{3/10}{4/10} = \mathbf{\frac{3}{4}}$$
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Graded Practice Exercises with Collapsible Hints & Solutions -->
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Self-Practice Graded Exercises (With Hints &amp; Full Solutions)</h3>
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">4 Exercises</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Practice 1 -->
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Practice 1 (Foundation)</div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                  Two fair dice are thrown simultaneously. Find the probability that the sum of the two numbers shown is at least $10$ or is a multiple of $5$.
+                </p>
+                <div>
+                  <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                  <div class="hint-box hidden">List sums $\in \{5, 10, 11, 12\}$ out of $36$ equally likely pairs $(a, b)$. Remember not to double-count sum $= 10$!</div>
+                </div>
+                <details class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 text-xs">
+                  <summary class="cursor-pointer font-bold text-brand-600 dark:text-brand-400">✅ Show Full Solution</summary>
+                  <p class="mt-1.5 text-slate-700 dark:text-slate-300">
+                    Sum $= 5$: $4$ ways; Sum $= 10$: $3$ ways; Sum $= 11$: $2$ ways; Sum $= 12$: $1$ way. Total $= 4+3+2+1 = 10$ ways. Probability $= \dfrac{10}{36} = \mathbf{\dfrac{5}{18}}$.
+                  </p>
+                </details>
+              </div>
+
+              <!-- Practice 2 -->
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+                <div class="text-xs font-bold text-sky-700 dark:text-sky-400">Practice 2 (Intermediate)</div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                  A box contains $5$ red, $4$ green, and $3$ yellow balls. Three balls are drawn at random without replacement. Find the probability that all three balls are of different colours.
+                </p>
+                <div>
+                  <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                  <div class="hint-box hidden">Use combinations: choose $1$ red out of $5$, $1$ green out of $4$, and $1$ yellow out of $3$, divided by $C^{12}_3$.</div>
+                </div>
+                <details class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 text-xs">
+                  <summary class="cursor-pointer font-bold text-brand-600 dark:text-brand-400">✅ Show Full Solution</summary>
+                  <p class="mt-1.5 text-slate-700 dark:text-slate-300">
+                    $P(\text{all different}) = \dfrac{C^5_1 \times C^4_1 \times C^3_1}{C^{12}_3} = \dfrac{5 \times 4 \times 3}{220} = \dfrac{60}{220} = \mathbf{\dfrac{3}{11}}$.
+                  </p>
+                </details>
+              </div>
+
+              <!-- Practice 3 -->
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+                <div class="text-xs font-bold text-amber-700 dark:text-amber-400">Practice 3 (Advanced)</div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                  The probabilities that Alan and Bella pass a driving test are $\frac{3}{4}$ and $\frac{2}{3}$ respectively (independently). Given that at least one of them passes, find the probability that Alan passes.
+                </p>
+                <div>
+                  <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                  <div class="hint-box hidden">$P(A \mid A \cup B) = \dfrac{P(A \cap (A \cup B))}{P(A \cup B)} = \dfrac{P(A)}{1 - P(A')P(B')}$.</div>
+                </div>
+                <details class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 text-xs">
+                  <summary class="cursor-pointer font-bold text-brand-600 dark:text-brand-400">✅ Show Full Solution</summary>
+                  <p class="mt-1.5 text-slate-700 dark:text-slate-300">
+                    $P(A \cup B) = 1 - \left(1-\frac{3}{4}\right)\left(1-\frac{2}{3}\right) = 1 - \frac{1}{12} = \frac{11}{12}$. Since $A \subseteq A \cup B$, $P(A \mid A \cup B) = \dfrac{3/4}{11/12} = \mathbf{\dfrac{9}{11}}$.
+                  </p>
+                </details>
+              </div>
+
+              <!-- Practice 4 -->
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+                <div class="text-xs font-bold text-rose-700 dark:text-rose-400">Practice 4 (DSE Mastery)</div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                  Amy and Ben take turns throwing a fair coin, with Amy going first. The first player to get a Head wins. Find the probability that Amy wins the game.
+                </p>
+                <div>
+                  <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+                  <div class="hint-box hidden">Amy wins on throw $1$, or throw $3$ (after $TT$), or throw $5$ (after $TTTT$), etc. Sum the infinite geometric series with $a = \frac{1}{2}$ and $r = \frac{1}{4}$.</div>
+                </div>
+                <details class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5 text-xs">
+                  <summary class="cursor-pointer font-bold text-brand-600 dark:text-brand-400">✅ Show Full Solution</summary>
+                  <p class="mt-1.5 text-slate-700 dark:text-slate-300">
+                    $P(\text{Amy wins}) = \frac{1}{2} + \left(\frac{1}{2}\right)^3 + \left(\frac{1}{2}\right)^5 + \dots = \dfrac{1/2}{1 - 1/4} = \mathbf{\dfrac{2}{3}}$.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 04: HKCEE & HKDSE CONVENTIONAL QUESTIONS (1997-2026)          -->
+        <!-- ===================================================================== -->
+        <section id="chapter-04" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-amber-600 text-white">Chapter 04</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Conventional Questions Year-by-Year: HKCEE (1997–2011) &amp; HKDSE (2012–2026)</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="p1FilterBar">
+              <button type="button" data-filter="all" class="p1-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white">All Years (1997–2026)</button>
+              <button type="button" data-filter="hkcee" class="p1-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HKCEE (1997–2011)</button>
+              <button type="button" data-filter="hkdse" class="p1-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HKDSE (2012–2026)</button>
+              <button type="button" data-filter="diagram" class="p1-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">With SVG Diagrams</button>
+            </div>
+          </div>
+
+          <div id="p1QuestionsContainer" class="space-y-4">
+            <!-- Dynamically rendered from year-by-year 1997-2026 Conventional Bank -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 05: HKCEE & HKDSE PAPER 2 MCQs (1997-2026)                    -->
+        <!-- ===================================================================== -->
+        <section id="chapter-05" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white">Chapter 05</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Multiple-Choice Questions Year-by-Year: HKCEE (1997–2011) &amp; HKDSE (2012–2026)</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="p2FilterBar">
+              <button type="button" data-filter="all" class="p2-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white">All 30 Years (1997–2026)</button>
+              <button type="button" data-filter="hkcee" class="p2-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HKCEE (1997–2011)</button>
+              <button type="button" data-filter="hkdse" class="p2-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HKDSE (2012–2026)</button>
+              <button type="button" data-filter="counting" class="p2-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">$P^n_r$ &amp; $C^n_r$</button>
+              <button type="button" data-filter="conditional" class="p2-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Conditional &amp; Set Laws</button>
+              <button type="button" data-filter="geometric" class="p2-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Geometric &amp; Expected</button>
+            </div>
+          </div>
+
+          <div id="p2QuestionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Dynamically rendered from year-by-year 1997-2026 MCQ Bank -->
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-center text-xs text-slate-500 dark:text-slate-400">
+          HKCEE &amp; HKDSE Mathematics (Compulsory Part — Data Handling Strand) • Interactive Digital Textbook: <strong>More about Probability (1997–2026)</strong> • Built with MathJax 3 &amp; Responsive SVG Visualizations.
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT ENGINE: THEME, EXPORT, 5 PROBABILITY LABS & 1997-2026 ARCHIVE  -->
+  <!-- ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. SAFE MATHJAX RE-TYPESET HELPER
+    // -------------------------------------------------------------------------
+    function typesetMath(elements) {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise(elements ? (Array.isArray(elements) ? elements : [elements]) : undefined)
+          .catch(err => console.warn('MathJax typeset warning:', err));
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. DARK / LIGHT THEME TOGGLE & READING PROGRESS BAR
+    // -------------------------------------------------------------------------
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+      }
+      localStorage.setItem('hkdse_prob_theme', isDark ? 'dark' : 'light');
+    }
+
+    const savedTheme = localStorage.getItem('hkdse_prob_theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+
+    // Mobile TOC Drawer Toggle
+    const mobileTocBtn = document.getElementById('mobileTocBtn');
+    const sidebarDrawer = document.getElementById('sidebarDrawer');
+    mobileTocBtn.addEventListener('click', () => {
+      sidebarDrawer.classList.toggle('hidden');
+      sidebarDrawer.classList.toggle('fixed');
+      sidebarDrawer.classList.toggle('inset-x-3');
+      sidebarDrawer.classList.toggle('top-16');
+      sidebarDrawer.classList.toggle('z-50');
+      sidebarDrawer.classList.toggle('shadow-2xl');
+    });
+
+    document.querySelectorAll('.toc-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024 && !sidebarDrawer.classList.contains('hidden')) {
+          sidebarDrawer.classList.add('hidden');
+          sidebarDrawer.classList.remove('fixed', 'inset-x-3', 'top-16', 'z-50', 'shadow-2xl');
+        }
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('readingProgress').style.width = pct.toFixed(1) + '%';
+
+      const sections = ['hero-cover', 'chapter-01', 'sec-1-1', 'sec-1-2', 'sec-1-3', 'sec-1-4', 'sec-1-5', 'chapter-02', 'tool-2-1', 'tool-2-2', 'tool-2-3', 'tool-2-4', 'tool-2-5', 'chapter-03', 'chapter-04', 'chapter-05'];
+      let currentId = 'hero-cover';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) {
+          currentId = id;
+        }
+      }
+      document.querySelectorAll('.toc-link').forEach(a => {
+        const href = a.getAttribute('href').replace('#', '');
+        if (href === currentId) {
+          a.classList.add('bg-brand-100', 'dark:bg-brand-900/50', 'text-brand-700', 'dark:text-brand-300', 'font-bold');
+        } else {
+          a.classList.remove('bg-brand-100', 'dark:bg-brand-900/50', 'text-brand-700', 'dark:text-brand-300', 'font-bold');
+        }
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. STANDALONE EXPORT HTML DOWNLOAD BUTTON
+    // -------------------------------------------------------------------------
+    document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HKCEE_HKDSE_More_About_Probability_Interactive_Textbook_1997_2026.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // -------------------------------------------------------------------------
+    // 4. COMBINATORIAL HELPER FUNCTIONS
+    // -------------------------------------------------------------------------
+    function factorial(n) {
+      if (n < 0) return 0;
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    }
+
+    function nPr(n, r) {
+      if (r < 0 || r > n) return 0;
+      let res = 1;
+      for (let i = 0; i < r; i++) res *= (n - i);
+      return res;
+    }
+
+    function nCr(n, r) {
+      if (r < 0 || r > n) return 0;
+      if (r > n / 2) r = n - r;
+      let res = 1;
+      for (let i = 1; i <= r; i++) {
+        res = (res * (n - i + 1)) / i;
+      }
+      return Math.round(res);
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    }
+
+    function fracStr(num, den) {
+      if (num === 0) return '0';
+      if (num === den) return '1';
+      const g = gcd(num, den);
+      return `${num / g}/${den / g}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. LAB 2.1: INTERACTIVE VENN DIAGRAM & SET LAWS EXPLORER
+    // -------------------------------------------------------------------------
+    function setProbLab1Preset(type) {
+      const pa = document.getElementById('plab1PA');
+      const pb = document.getElementById('plab1PB');
+      const pab = document.getElementById('plab1PAB');
+      if (type === 'independent') {
+        pa.value = 0.50; pb.value = 0.40; pab.value = 0.20;
+      } else if (type === 'disjoint') {
+        pa.value = 0.35; pb.value = 0.45; pab.value = 0.00;
+      } else {
+        pa.value = 0.60; pb.value = 0.50; pab.value = 0.25;
+      }
+      updateProbLab1();
+    }
+
+    function updateProbLab1() {
+      const pA = parseFloat(document.getElementById('plab1PA').value);
+      const pB = parseFloat(document.getElementById('plab1PB').value);
+      let pAB = parseFloat(document.getElementById('plab1PAB').value);
+
+      // Enforce Kolmogorov probability bounds: max(0, pA + pB - 1) <= pAB <= min(pA, pB)
+      const minAB = Math.max(0, Number((pA + pB - 1).toFixed(2)));
+      const maxAB = Number(Math.min(pA, pB).toFixed(2));
+      pAB = Math.min(maxAB, Math.max(minAB, pAB));
+      document.getElementById('plab1PAB').value = pAB;
+
+      document.getElementById('plab1PAVal').textContent = pA.toFixed(2);
+      document.getElementById('plab1PBVal').textContent = pB.toFixed(2);
+      document.getElementById('plab1PABVal').textContent = pAB.toFixed(2);
+
+      const pUnion = Number((pA + pB - pAB).toFixed(4));
+      const pOnlyA = Number((pA - pAB).toFixed(4));
+      const pOnlyB = Number((pB - pAB).toFixed(4));
+      const pNeither = Number((1 - pUnion).toFixed(4));
+      const pBgivenA = pA > 0 ? pAB / pA : 0;
+      const pAgivenB = pB > 0 ? pAB / pB : 0;
+
+      document.getElementById('plab1UnionOut').textContent = pUnion.toFixed(2);
+      document.getElementById('plab1NeitherOut').textContent = pNeither.toFixed(2);
+      document.getElementById('plab1CondBAOut').textContent = pBgivenA.toFixed(3);
+      document.getElementById('plab1CondABOut').textContent = pAgivenB.toFixed(3);
+
+      const badge = document.getElementById('plab1StatusBadge');
+      const prod = Number((pA * pB).toFixed(4));
+      if (Math.abs(pAB - prod) < 0.005) {
+        badge.textContent = `Independent Events: P(A∩B) = ${pAB.toFixed(2)} = P(A)P(B)`;
+        badge.className = 'px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300';
+      } else if (pAB === 0) {
+        badge.textContent = 'Mutually Exclusive: P(A∩B) = 0';
+        badge.className = 'px-2.5 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300';
+      } else {
+        badge.textContent = `Dependent Events: P(A∩B) = ${pAB.toFixed(2)} ≠ ${prod.toFixed(2)}`;
+        badge.className = 'px-2.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300';
+      }
+
+      const hl = document.getElementById('plab1Highlight').value;
+      const sep = pAB === 0 ? 155 : Math.max(55, 115 - (pAB / Math.max(0.01, Math.min(pA, pB))) * 55);
+      const cxA = 280 - sep / 2;
+      const cxB = 280 + sep / 2;
+      const rA = 45 + pA * 48;
+      const rB = 45 + pB * 48;
+
+      const svg = document.getElementById('plab1Svg');
+      const boxFill = hl === 'neither' ? 'rgba(99, 102, 241, 0.16)' : 'none';
+      const fillA = (hl === 'union' || hl === 'onlyA') ? 0.35 : 0.16;
+      const fillB = (hl === 'union') ? 0.35 : 0.16;
+
+      svg.innerHTML = `
+        <rect x="20" y="14" width="520" height="222" rx="16" fill="${boxFill}" stroke="#64748b" stroke-width="1.6" />
+        <text x="36" y="36" font-size="14" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" fill="#64748b">S (Total = 1.00)</text>
+        <circle cx="${cxA}" cy="126" r="${rA}" fill="#6366f1" fill-opacity="${fillA}" stroke="#4f46e5" stroke-width="2.4" />
+        <circle cx="${cxB}" cy="126" r="${rB}" fill="#10b981" fill-opacity="${fillB}" stroke="#059669" stroke-width="2.4" />
+        <text x="${cxA - rA * 0.42}" y="122" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#4338ca"><tspan font-style="italic">A</tspan> only</text>
+        <text x="${cxA - rA * 0.42}" y="138" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono" font-weight="bold" fill="#4338ca">${pOnlyA.toFixed(2)}</text>
+
+        <text x="${cxB + rB * 0.42}" y="122" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#047857"><tspan font-style="italic">B</tspan> only</text>
+        <text x="${cxB + rB * 0.42}" y="138" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono" font-weight="bold" fill="#047857">${pOnlyB.toFixed(2)}</text>
+
+        ${pAB > 0 ? `
+          <text x="280" y="122" text-anchor="middle" font-size="11.5" font-family="STIX Two Text, serif" font-weight="bold" fill="#d97706"><tspan font-style="italic">A</tspan> ∩ <tspan font-style="italic">B</tspan></text>
+          <text x="280" y="138" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono" font-weight="bold" fill="#d97706">${pAB.toFixed(2)}</text>
+        ` : ''}
+
+        <text x="465" y="218" text-anchor="middle" font-size="12" font-family="STIX Two Text, serif" font-weight="bold" fill="#64748b"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">A'</tspan> ∩ <tspan font-style="italic">B'</tspan>) = ${pNeither.toFixed(2)}</text>
+      `;
+    }
+
+    ['plab1PA', 'plab1PB', 'plab1PAB', 'plab1Highlight'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateProbLab1);
+      document.getElementById(id).addEventListener('change', updateProbLab1);
+    });
+
+    // -------------------------------------------------------------------------
+    // 6. LAB 2.2: CONDITIONAL URN & BAYES' THEOREM TREE LAB
+    // -------------------------------------------------------------------------
+    function updateProbLab2() {
+      const r = Math.max(1, Math.min(20, parseInt(document.getElementById('plab2Red').value) || 4));
+      const b = Math.max(1, Math.min(20, parseInt(document.getElementById('plab2Blue').value) || 6));
+      const mode = document.querySelector('input[name="plab2Mode"]:checked').value;
+      const tot = r + b;
+
+      document.getElementById('plab2ModeBadge').textContent = mode === 'without' ? 'Without Replacement (Dependent)' : 'With Replacement (Independent)';
+
+      const tot2 = mode === 'without' ? tot - 1 : tot;
+      const rGivenR = mode === 'without' ? r - 1 : r;
+      const bGivenR = b;
+      const rGivenB = r;
+      const bGivenB = mode === 'without' ? b - 1 : b;
+
+      const denAll = tot * tot2;
+      const numRR = r * rGivenR;
+      const numRB = r * bGivenR;
+      const numBR = b * rGivenB;
+      const numBB = b * bGivenB;
+
+      const numSame = numRR + numBB;
+      const numDiff = numRB + numBR;
+      const num2ndRed = numRR + numBR;
+
+      const resBox = document.getElementById('plab2ResultsBox');
+      resBox.innerHTML = `
+        <div><strong>1. Same Colour ($RR \\cup BB$):</strong> $P = \\dfrac{${numRR}+${numBB}}{${denAll}} = \\mathbf{\\dfrac{${fracStr(numSame, denAll).split('/')[0]}}{${fracStr(numSame, denAll).split('/')[1] || 1}}}$</div>
+        <div><strong>2. Different Colours ($RB \\cup BR$):</strong> $P = \\dfrac{${numRB}+${numBR}}{${denAll}} = \\mathbf{\\dfrac{${fracStr(numDiff, denAll).split('/')[0]}}{${fracStr(numDiff, denAll).split('/')[1] || 1}}}$</div>
+        <div><strong>3. Bayes' Reverse ($P(R_1 \\mid R_2)$):</strong> $\\dfrac{P(R_1 \\cap R_2)}{P(R_2)} = \\dfrac{${numRR}}{${num2ndRed}} = \\mathbf{\\dfrac{${fracStr(numRR, num2ndRed).split('/')[0]}}{${fracStr(numRR, num2ndRed).split('/')[1] || 1}}}$</div>
+      `;
+      typesetMath(resBox);
+
+      const svg = document.getElementById('plab2Svg');
+      svg.innerHTML = `
+        <!-- Root -->
+        <circle cx="45" cy="132" r="5" fill="#4f46e5" />
+        <!-- Stage 1 Branches -->
+        <line x1="45" y1="132" x2="220" y2="66" stroke="#ef4444" stroke-width="2.2" />
+        <line x1="45" y1="132" x2="220" y2="198" stroke="#0284c7" stroke-width="2.2" />
+        <text x="122" y="84" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="STIX Two Text, serif" fill="#dc2626">${fracStr(r, tot)}</text>
+        <text x="122" y="186" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="STIX Two Text, serif" fill="#0284c7">${fracStr(b, tot)}</text>
+        <circle cx="220" cy="66" r="5" fill="#ef4444" />
+        <circle cx="220" cy="198" r="5" fill="#0284c7" />
+        <text x="220" y="52" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="STIX Two Text, serif" fill="#dc2626"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="78%">1</tspan></text>
+        <text x="220" y="220" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="STIX Two Text, serif" fill="#0284c7"><tspan font-style="italic">B</tspan><tspan dy="3" font-size="78%">1</tspan></text>
+
+        <!-- Stage 2 Branches from R1 -->
+        <line x1="220" y1="66" x2="415" y2="34" stroke="#ef4444" stroke-width="2" />
+        <line x1="220" y1="66" x2="415" y2="98" stroke="#0284c7" stroke-width="2" />
+        <text x="315" y="40" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" fill="#dc2626">${fracStr(rGivenR, tot2)}</text>
+        <text x="315" y="96" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" fill="#0284c7">${fracStr(bGivenR, tot2)}</text>
+
+        <!-- Stage 2 Branches from B1 -->
+        <line x1="220" y1="198" x2="415" y2="166" stroke="#ef4444" stroke-width="2" />
+        <line x1="220" y1="198" x2="415" y2="230" stroke="#0284c7" stroke-width="2" />
+        <text x="315" y="172" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" fill="#dc2626">${fracStr(rGivenB, tot2)}</text>
+        <text x="315" y="228" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" fill="#0284c7">${fracStr(bGivenB, tot2)}</text>
+
+        <!-- Leaf Outcomes -->
+        <text x="430" y="38" font-size="11.5" font-family="STIX Two Text, serif" font-weight="bold" fill="#dc2626"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="78%">1</tspan><tspan dy="-3" font-style="italic">R</tspan><tspan dy="3" font-size="78%">2</tspan><tspan dy="-3"> : ${fracStr(numRR, denAll)}</tspan></text>
+        <text x="430" y="102" font-size="11.5" font-family="STIX Two Text, serif" font-weight="bold" fill="#64748b"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="78%">1</tspan><tspan dy="-3" font-style="italic">B</tspan><tspan dy="3" font-size="78%">2</tspan><tspan dy="-3"> : ${fracStr(numRB, denAll)}</tspan></text>
+        <text x="430" y="170" font-size="11.5" font-family="STIX Two Text, serif" font-weight="bold" fill="#64748b"><tspan font-style="italic">B</tspan><tspan dy="3" font-size="78%">1</tspan><tspan dy="-3" font-style="italic">R</tspan><tspan dy="3" font-size="78%">2</tspan><tspan dy="-3"> : ${fracStr(numBR, denAll)}</tspan></text>
+        <text x="430" y="234" font-size="11.5" font-family="STIX Two Text, serif" font-weight="bold" fill="#0284c7"><tspan font-style="italic">B</tspan><tspan dy="3" font-size="78%">1</tspan><tspan dy="-3" font-style="italic">B</tspan><tspan dy="3" font-size="78%">2</tspan><tspan dy="-3"> : ${fracStr(numBB, denAll)}</tspan></text>
+      `;
+    }
+
+    ['plab2Red', 'plab2Blue'].forEach(id => document.getElementById(id).addEventListener('input', updateProbLab2));
+    document.querySelectorAll('input[name="plab2Mode"]').forEach(el => el.addEventListener('change', updateProbLab2));
+
+    // -------------------------------------------------------------------------
+    // 7. LAB 2.3: PERMUTATION vs COMBINATION & COMMITTEE PROBABILITY LAB
+    // -------------------------------------------------------------------------
+    function updateProbLab3() {
+      const B = Math.max(1, Math.min(12, parseInt(document.getElementById('plab3Boys').value) || 6));
+      const G = Math.max(1, Math.min(12, parseInt(document.getElementById('plab3Girls').value) || 5));
+      const N = B + G;
+      const r = Math.max(1, Math.min(N, parseInt(document.getElementById('plab3SelectR').value) || 4));
+      document.getElementById('plab3SelectR').value = r;
+
+      const totalComb = nCr(N, r);
+      const totalPerm = nPr(N, r);
+
+      const box = document.getElementById('plab3CountingCompare');
+      box.innerHTML = `
+        <div><strong>Pool:</strong> $N = ${B}\\text{ Boys} + ${G}\\text{ Girls} = ${N}$ students</div>
+        <div><strong>Ordered Line-up ($P^{${N}}_{${r}}$):</strong> $${totalPerm.toLocaleString()}$ ways</div>
+        <div><strong>Unordered Committee ($C^{${N}}_{${r}}$):</strong> $${totalComb.toLocaleString()}$ ways</div>
+      `;
+      typesetMath(box);
+
+      const probs = [];
+      let pZeroGirls = 0;
+      for (let k = 0; k <= r; k++) {
+        const ways = nCr(G, k) * nCr(B, r - k);
+        const p = ways / totalComb;
+        if (k === 0) pZeroGirls = p;
+        probs.push({ k, ways, p });
+      }
+      const pAtLeastOneGirl = 1 - pZeroGirls;
+      document.getElementById('plab3AtLeastOneBadge').textContent = `P(≥ 1 Girl) = ${(pAtLeastOneGirl * 100).toFixed(1)}%`;
+
+      const svg = document.getElementById('plab3Svg');
+      const padL = 45, padR = 25, w = 600 - padL - padR, baseY = 192, maxH = 148;
+      const maxP = Math.max(0.05, ...probs.map(d => d.p));
+      const colW = w / probs.length;
+
+      let html = `<line x1="${padL}" y1="${baseY}" x2="${600 - padR}" y2="${baseY}" stroke="#64748b" stroke-width="1.6" />`;
+      probs.forEach((d, idx) => {
+        const bh = (d.p / maxP) * maxH;
+        const bx = padL + idx * colW + colW * 0.18;
+        const bw = colW * 0.64;
+        const by = baseY - bh;
+        const col = d.k === 0 ? '#64748b' : '#6366f1';
+        html += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${col}" fill-opacity="0.82" />`;
+        html += `<text x="${(bx + bw / 2).toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" font-family="JetBrains Mono" fill="${col}">${(d.p * 100).toFixed(1)}%</text>`;
+        html += `<text x="${(bx + bw / 2).toFixed(1)}" y="${baseY + 16}" text-anchor="middle" font-size="10.5" font-weight="bold" font-family="STIX Two Text, serif" fill="#64748b">${d.k}<tspan font-style="italic">G</tspan>, ${r - d.k}<tspan font-style="italic">B</tspan></text>`;
+        html += `<text x="${(bx + bw / 2).toFixed(1)}" y="${baseY + 30}" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="#94a3b8">${d.ways}/${totalComb}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    ['plab3Boys', 'plab3Girls', 'plab3SelectR'].forEach(id => document.getElementById(id).addEventListener('input', updateProbLab3));
+
+    // -------------------------------------------------------------------------
+    // 8. LAB 2.4: GEOMETRIC PROBABILITY & MONTE CARLO DARTBOARD
+    // -------------------------------------------------------------------------
+    let dartPoints = [];
+
+    function getLab4Config() {
+      const shape = document.getElementById('plab4Shape').value;
+      if (shape === 'circle_in_square') {
+        return {
+          shape,
+          theo: Math.PI / 4,
+          formula: '$$P = \\frac{\\text{Area}(\\text{Circle})}{\\text{Area}(\\text{Square})} = \\frac{\\pi r^2}{(2r)^2} = \\frac{\\pi}{4} \\approx 0.7854$$',
+          isHit: (nx, ny) => nx * nx + ny * ny <= 1
+        };
+      } else if (shape === 'concentric_bullseye') {
+        return {
+          shape,
+          theo: 0.25,
+          formula: '$$P = \\frac{\\pi (R/2)^2}{\\pi R^2} = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} = 0.2500$$',
+          isHit: (nx, ny) => nx * nx + ny * ny <= 0.25
+        };
+      } else {
+        return {
+          shape,
+          theo: 0.50,
+          formula: '$$P = \\frac{\\frac{1}{2}(2a)(2a)}{(2a)^2} = \\frac{2a^2}{4a^2} = \\frac{1}{2} = 0.5000$$',
+          isHit: (nx, ny) => Math.abs(nx) + Math.abs(ny) <= 1
+        };
+      }
+    }
+
+    function throwDartsLab4(count) {
+      const cfg = getLab4Config();
+      for (let i = 0; i < count; i++) {
+        let nx = Math.random() * 2 - 1;
+        let ny = Math.random() * 2 - 1;
+        if (cfg.shape === 'concentric_bullseye') {
+          while (nx * nx + ny * ny > 1) {
+            nx = Math.random() * 2 - 1;
+            ny = Math.random() * 2 - 1;
+          }
+        }
+        dartPoints.push({ nx, ny });
+      }
+      renderProbLab4();
+    }
+
+    function resetDartsLab4() {
+      dartPoints = [];
+      renderProbLab4();
+    }
+
+    function renderProbLab4() {
+      const cfg = getLab4Config();
+      const fBox = document.getElementById('plab4FormulaInfo');
+      fBox.innerHTML = cfg.formula;
+      typesetMath(fBox);
+
+      document.getElementById('plab4TheoOut').textContent = (cfg.theo * 100).toFixed(2) + '%';
+
+      let hits = 0;
+      dartPoints.forEach(pt => { if (cfg.isHit(pt.nx, pt.ny)) hits++; });
+      document.getElementById('plab4ExpOut').textContent = dartPoints.length > 0
+        ? `${((hits / dartPoints.length) * 100).toFixed(2)}% (${hits}/${dartPoints.length})`
+        : '— (0 darts)';
+
+      const svg = document.getElementById('plab4Svg');
+      const cx = 160, cy = 160, R = 135;
+      let bgHtml = '';
+      if (cfg.shape === 'circle_in_square') {
+        bgHtml = `
+          <rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" fill="#e2e8f0" fill-opacity="0.3" stroke="#64748b" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="#6366f1" fill-opacity="0.24" stroke="#4f46e5" stroke-width="2.2" />
+        `;
+      } else if (cfg.shape === 'concentric_bullseye') {
+        bgHtml = `
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="#e2e8f0" fill-opacity="0.3" stroke="#64748b" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="${R / 2}" fill="#6366f1" fill-opacity="0.28" stroke="#4f46e5" stroke-width="2.2" />
+        `;
+      } else {
+        bgHtml = `
+          <rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" fill="#e2e8f0" fill-opacity="0.3" stroke="#64748b" stroke-width="2" />
+          <polygon points="${cx},${cy - R} ${cx + R},${cy} ${cx},${cy + R} ${cx - R},${cy}" fill="#6366f1" fill-opacity="0.26" stroke="#4f46e5" stroke-width="2.2" />
+        `;
+      }
+
+      const dotsHtml = dartPoints.slice(-600).map(pt => {
+        const px = cx + pt.nx * R;
+        const py = cy + pt.ny * R;
+        const hit = cfg.isHit(pt.nx, pt.ny);
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.6" fill="${hit ? '#10b981' : '#ef4444'}" />`;
+      }).join('');
+
+      svg.innerHTML = bgHtml + dotsHtml;
+    }
+
+    document.getElementById('plab4Shape').addEventListener('change', () => {
+      dartPoints = [];
+      renderProbLab4();
+    });
+
+    // -------------------------------------------------------------------------
+    // 9. LAB 2.5: REPEATED BINOMIAL TRIALS & EXPECTED VALUE LAB
+    // -------------------------------------------------------------------------
+    function updateProbLab5() {
+      const n = parseInt(document.getElementById('plab5N').value) || 6;
+      const p = parseFloat(document.getElementById('plab5P').value) || 0.3;
+      const q = 1 - p;
+
+      document.getElementById('plab5NVal').textContent = `n = ${n}`;
+      document.getElementById('plab5PVal').textContent = `p = ${p.toFixed(2)}`;
+      document.getElementById('plab5ExpBadge').textContent = `E(X) = np = ${(n * p).toFixed(2)}`;
+
+      const probs = [];
+      for (let r = 0; r <= n; r++) {
+        const pr = nCr(n, r) * Math.pow(p, r) * Math.pow(q, n - r);
+        probs.push({ r, pr });
+      }
+      const pZero = probs[0].pr;
+      const pAtLeastOne = 1 - pZero;
+
+      const sBox = document.getElementById('plab5SummaryBox');
+      sBox.innerHTML = `
+        <div><strong>None ($r = 0$):</strong> $P(X=0) = (${q.toFixed(2)})^{${n}} = \\mathbf{${pZero.toFixed(4)}}$</div>
+        <div><strong>At least one ($r \\ge 1$):</strong> $1 - P(X=0) = \\mathbf{${pAtLeastOne.toFixed(4)}}$</div>
+        <div><strong>Expected Successes:</strong> $E(X) = np = ${n}(${p.toFixed(2)}) = \\mathbf{${(n * p).toFixed(2)}}$</div>
+      `;
+      typesetMath(sBox);
+
+      const svg = document.getElementById('plab5Svg');
+      const padL = 42, padR = 25, w = 600 - padL - padR, baseY = 202, maxH = 155;
+      const maxP = Math.max(0.05, ...probs.map(d => d.pr));
+      const colW = w / probs.length;
+
+      let html = `<line x1="${padL}" y1="${baseY}" x2="${600 - padR}" y2="${baseY}" stroke="#64748b" stroke-width="1.6" />`;
+      probs.forEach((d, idx) => {
+        const bh = (d.pr / maxP) * maxH;
+        const bx = padL + idx * colW + colW * 0.16;
+        const bw = colW * 0.68;
+        const by = baseY - bh;
+        const col = d.r === 0 ? '#f43f5e' : '#10b981';
+        html += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${col}" fill-opacity="0.82" />`;
+        if (probs.length <= 10 || idx % 2 === 0) {
+          html += `<text x="${(bx + bw / 2).toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" font-family="JetBrains Mono" fill="${col}">${(d.pr * 100).toFixed(1)}%</text>`;
+        }
+        html += `<text x="${(bx + bw / 2).toFixed(1)}" y="${baseY + 16}" text-anchor="middle" font-size="10.5" font-weight="bold" font-family="STIX Two Text, serif" fill="#64748b"><tspan font-style="italic">r</tspan>=${d.r}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    ['plab5N', 'plab5P'].forEach(id => document.getElementById(id).addEventListener('input', updateProbLab5));
+
+    // -------------------------------------------------------------------------
+    // 10. EMBEDDED CONCEPT CHECKS DATA & RENDERER (2 PER TOOL = 10 QUESTIONS)
+    // -------------------------------------------------------------------------
+    const conceptChecks = {
+      'cc-2-1': [
+        {
+          id: 'cc21_1',
+          hint: "First find $P(A \\cup B) = P(A) + P(B)$ since $A \\cap B = \\emptyset$, then apply $P(A' \\cap B') = 1 - P(A \\cup B)$.",
+          q: 'Events $A$ and $B$ are mutually exclusive with $P(A) = 0.35$ and $P(B) = 0.45$. What is $P(A\' \\cap B\')$?',
+          options: ['$0.20$', '$0.80$', '$0.1575$', '$0.00$'],
+          ans: 0,
+          exp: 'Since $A$ and $B$ are mutually exclusive, $P(A \\cup B) = 0.35 + 0.45 = 0.80$. By De Morgan\'s Law, $P(A\' \\cap B\') = 1 - P(A \\cup B) = 1 - 0.80 = 0.20$.'
+        },
+        {
+          id: 'cc21_2',
+          hint: 'Substitute $P(A \\cap B) = P(A)P(B)$ into $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ and solve for $P(B)$.',
+          q: 'If $A$ and $B$ are independent events with $P(A) = 0.6$ and $P(A \\cup B) = 0.84$, find $P(B)$.',
+          options: ['$0.24$', '$0.40$', '$0.60$', '$0.50$'],
+          ans: 2,
+          exp: '$0.84 = P(A) + P(B) - P(A)P(B) = 0.6 + P(B)(1 - 0.6) = 0.6 + 0.4P(B) \\implies 0.4P(B) = 0.24 \\implies P(B) = 0.60$.'
+        }
+      ],
+      'cc-2-2': [
+        {
+          id: 'cc22_1',
+          hint: 'Use $P(R_1 \\mid R_2) = \\dfrac{P(R_1 \\cap R_2)}{P(R_2)}$, or note that by symmetry $P(R_1 \\mid R_2) = P(R_2 \\mid R_1)$.',
+          q: 'A bag contains $3$ red and $5$ blue balls. Two balls are drawn one by one without replacement. Given that the second ball drawn is red, what is the probability that the first ball drawn was also red?',
+          options: ['$\\frac{3}{8}$', '$\\frac{2}{7}$', '$\\frac{3}{7}$', '$\\frac{1}{4}$'],
+          ans: 1,
+          exp: 'By symmetry of draws without replacement, $P(R_1 \\mid R_2) = P(R_2 \\mid R_1) = \\dfrac{2}{7}$.'
+        },
+        {
+          id: 'cc22_2',
+          hint: 'Compute $P(A \\cap B) = P(A)P(B \\mid A)$ first, then divide by $P(B)$ to get $P(A \\mid B)$.',
+          q: 'If $P(A) = 0.5$, $P(B) = 0.4$, and $P(B \\mid A) = 0.3$, find $P(A \\mid B)$.',
+          options: ['$0.15$', '$0.375$', '$0.60$', '$0.75$'],
+          ans: 1,
+          exp: '$P(A \\cap B) = P(A)P(B \\mid A) = 0.5 \\times 0.3 = 0.15$. Thus $P(A \\mid B) = \\dfrac{0.15}{0.4} = 0.375$.'
+        }
+      ],
+      'cc-2-3': [
+        {
+          id: 'cc23_1',
+          hint: 'Divide the number of ways to pick $2$ men from $5$ and $2$ women from $4$ ($C^5_2 \\times C^4_2$) by the total committees $C^9_4$.',
+          q: 'A committee of $4$ is chosen at random from $5$ men and $4$ women. Find the probability that the committee consists of $2$ men and $2$ women.',
+          options: ['$\\frac{10}{21}$', '$\\frac{5}{21}$', '$\\frac{1}{2}$', '$\\frac{20}{63}$'],
+          ans: 0,
+          exp: '$P = \\dfrac{C^5_2 \\times C^4_2}{C^9_4} = \\dfrac{10 \\times 6}{126} = \\dfrac{60}{126} = \\dfrac{10}{21}$.'
+        },
+        {
+          id: 'cc23_2',
+          hint: 'Treat Tom and Jerry as $1$ bundled unit ($5$ units in total $\\to 5!$), and multiply by $2!$ ways to swap them internally.',
+          q: '$6$ students stand in a queue at random. Find the probability that two specific friends, Tom and Jerry, stand next to each other.',
+          options: ['$\\frac{1}{6}$', '$\\frac{1}{3}$', '$\\frac{2}{5}$', '$\\frac{1}{15}$'],
+          ans: 1,
+          exp: 'Bundle Tom and Jerry as $1$ unit ($5!$ arrangements of $5$ units $\\times 2!$ internal arrangements): $P = \\dfrac{5! \\times 2!}{6!} = \\dfrac{2}{6} = \\dfrac{1}{3}$.'
+        }
+      ],
+      'cc-2-4': [
+        {
+          id: 'cc24_1',
+          hint: 'Set the area ratio $\\dfrac{\\pi r^2}{\\pi R^2} = \\left(\\dfrac{r}{R}\\right)^2$ equal to $\\dfrac{1}{9}$ and take the positive square root.',
+          q: 'A circular dartboard of radius $R$ has a concentric bullseye of radius $r$. If the probability of hitting the bullseye is $\\frac{1}{9}$, find the ratio $r : R$.',
+          options: ['$1 : 9$', '$1 : 3$', '$1 : 81$', '$1 : \\sqrt{3}$'],
+          ans: 1,
+          exp: '$\\dfrac{\\pi r^2}{\\pi R^2} = \\left(\\dfrac{r}{R}\\right)^2 = \\dfrac{1}{9} \\implies \\dfrac{r}{R} = \\dfrac{1}{3}$.'
+        },
+        {
+          id: 'cc24_2',
+          hint: "Sketch the line $x + y = 4$ inside the square $[0, 4] \\times [0, 4]$ and compare the triangular area below the line with the square's area.",
+          q: 'A point $(x, y)$ is chosen uniformly at random inside the square $0 \\le x \\le 4,\\; 0 \\le y \\le 4$. Find the probability that $x + y \\le 4$.',
+          options: ['$\\frac{1}{4}$', '$\\frac{1}{2}$', '$\\frac{3}{4}$', '$\\frac{1}{8}$'],
+          ans: 1,
+          exp: 'The region $x + y \\le 4$ inside $[0,4]^2$ is a right triangle with legs $4$ and $4$ (area $= 8$), which is exactly half of the square (area $= 16$).'
+        }
+      ],
+      'cc-2-5': [
+        {
+          id: 'cc25_1',
+          hint: 'Use the complement rule: $P(\\text{at least } 1 \\text{ hit}) = 1 - P(\\text{miss all } 3 \\text{ shots})$.',
+          q: 'An archer hits a target with probability $0.8$ on each independent shot. Find the probability that the archer hits the target at least once in $3$ shots.',
+          options: ['$0.512$', '$0.992$', '$0.008$', '$0.960$'],
+          ans: 1,
+          exp: '$P(\\text{at least once}) = 1 - P(\\text{all } 3 \\text{ miss}) = 1 - (0.2)^3 = 1 - 0.008 = 0.992$.'
+        },
+        {
+          id: 'cc25_2',
+          hint: 'Multiply each prize by its dice probability ($\\frac{1}{6}$, $\\frac{2}{6}$, $\\frac{3}{6}$) and sum them up to find $E(\\text{Prize})$.',
+          q: 'In a game, a player rolls a fair die: rolling a $6$ wins $\\$30$, rolling $4$ or $5$ wins $\\$12$, and rolling $1, 2,$ or $3$ wins nothing. What is the fair entry fee for this game?',
+          options: ['$\\$7$', '$\\$9$', '$\\$14$', '$\\$21$'],
+          ans: 1,
+          exp: '$E(\\text{Prize}) = 30\\left(\\frac{1}{6}\\right) + 12\\left(\\frac{2}{6}\\right) + 0\\left(\\frac{3}{6}\\right) = 5 + 4 = \\$9$.'
+        }
+      ]
+    };
+
+    // Global Quiz State Tracker
+    const quizAnswersState = {};
+
+    function updateGlobalScoreUI() {
+      const totalCC = Object.values(conceptChecks).reduce((acc, list) => acc + list.length, 0);
+      const totalP2 = paper2MCQs.length;
+      const totalQuestions = totalCC + totalP2;
+
+      const correctCount = Object.values(quizAnswersState).filter(item => item.correct).length;
+      const pct = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+      document.getElementById('globalScoreDisplay').textContent = `${correctCount} / ${totalQuestions}`;
+      document.getElementById('globalPercentDisplay').textContent = `${pct}%`;
+      document.getElementById('globalScoreBar').style.width = `${pct}%`;
+    }
+
+    function renderQuizCard(qObj, badgeText) {
+      const state = quizAnswersState[qObj.id];
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsHtml = qObj.options.map((opt, idx) => {
+        let btnClass = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-400 dark:hover:border-brand-500 text-slate-700 dark:text-slate-200';
+        if (state) {
+          if (idx === qObj.ans) {
+            btnClass = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold';
+          } else if (idx === state.selected && !state.correct) {
+            btnClass = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 font-semibold';
+          } else {
+            btnClass = 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-400 dark:text-slate-500';
+          }
+        }
+        return `
+          <button type="button" onclick="handleQuizAnswer('${qObj.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnClass}">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-xs font-mono font-bold shrink-0 mt-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackHtml = state ? `
+        <div class="mt-3 rounded-xl p-3 text-xs sm:text-sm border ${state.correct ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200' : 'bg-rose-50/80 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200'}">
+          <div class="font-bold mb-1">${state.correct ? '✅ Correct!' : `❌ Incorrect (Correct Answer: ${letters[qObj.ans]})`}</div>
+          <div>${qObj.exp}</div>
+        </div>
+      ` : '';
+
+      return `
+        <div id="card-${qObj.id}" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-300">${badgeText}</span>
+            ${state ? `<span class="text-xs font-bold ${state.correct ? 'text-emerald-600' : 'text-rose-600'}">${state.correct ? '+1 pt' : '0 pt'}</span>` : ''}
+          </div>
+          <div class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">${qObj.q}</div>
+          ${qObj.svg ? `<div class="my-2 flex justify-center">${qObj.svg}</div>` : ''}
+          ${qObj.hint ? `
+            <div>
+              <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+              <div class="hint-box hidden">${qObj.hint}</div>
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function renderAllConceptChecks() {
+      Object.entries(conceptChecks).forEach(([containerId, list]) => {
+        const container = document.getElementById(containerId + '-container');
+        if (container) {
+          container.innerHTML = list.map((q, i) => renderQuizCard(q, `Check Q${i + 1}`)).join('');
+          typesetMath(container);
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. CHAPTER 04: YEAR-BY-YEAR CONVENTIONAL QUESTIONS (1997-2026, ALL 30 YEARS)
+    // -------------------------------------------------------------------------
+    const conventionalQuestions = [
+      // HKCEE 1997 - 2011
+      {
+        year: '1997', hint: 'Divide each central angle by $360^\\circ$ to get the probability of each sector, then compute $E = \\sum (\\text{Amount} \\times P)$.', exam: 'HKCEE', qNo: 'Paper 1 Q8', marks: '5 marks', hasDiagram: true,
+        question: 'The figure shows a circular spinner divided into $4$ sectors with central angles $120^\\circ, 90^\\circ, 90^\\circ,$ and $60^\\circ$ labelled $\\$10, \\$20, \\$50,$ and $\\$100$ respectively.',
+        svg: `<svg viewBox="0 0 220 140" class="w-full max-w-[210px] h-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1.5">
+          <circle cx="110" cy="70" r="54" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+          <line x1="110" y1="70" x2="164" y2="70" stroke="#4f46e5" stroke-width="1.6" />
+          <line x1="110" y1="70" x2="110" y2="16" stroke="#4f46e5" stroke-width="1.6" />
+          <line x1="110" y1="70" x2="56" y2="70" stroke="#4f46e5" stroke-width="1.6" />
+          <line x1="110" y1="70" x2="137" y2="116.8" stroke="#4f46e5" stroke-width="1.6" />
+          <text x="135" y="48" font-size="9.5" font-weight="bold" fill="#4338ca">$20 (90°)</text>
+          <text x="72" y="48" font-size="9.5" font-weight="bold" fill="#4338ca">$50 (90°)</text>
+          <text x="72" y="96" font-size="9.5" font-weight="bold" fill="#047857">$10 (120°)</text>
+          <text x="128" y="98" font-size="9.5" font-weight="bold" fill="#d97706">$100 (60°)</text>
+        </svg>`,
+        prompt: '(a) Find the probability of getting $\\$100$ in one spin. (b) Find the expected amount won in one spin.',
+        solution: `<p><strong>(a)</strong> $P(\\$100) = \\dfrac{60^\\circ}{360^\\circ} = \\mathbf{\\dfrac{1}{6}}$.</p><p><strong>(b)</strong> $E(\\text{Amount}) = 10\\left(\\frac{120}{360}\\right) + 20\\left(\\frac{90}{360}\\right) + 50\\left(\\frac{90}{360}\\right) + 100\\left(\\frac{60}{360}\\right) = \\frac{10}{3} + 5 + 12.5 + \\frac{50}{3} = \\mathbf{\\$37.5}$.</p>`
+      },
+      {
+        year: '1998', hint: 'Remember the total number of balls decreases from $10$ to $9$ on the second draw. For (b), consider both orders: $WB$ and $BW$.', exam: 'HKCEE', qNo: 'Paper 1 Q9', marks: '5 marks', hasDiagram: false,
+        question: 'A bag contains $4$ white balls and $6$ black balls. Two balls are drawn at random one by one without replacement.',
+        svg: '',
+        prompt: '(a) Find the probability that both balls are white. (b) Find the probability that the two balls are of different colours.',
+        solution: `<p><strong>(a)</strong> $P(WW) = \\dfrac{4}{10} \\times \\dfrac{3}{9} = \\mathbf{\\dfrac{2}{15}}$.</p><p><strong>(b)</strong> $P(WB \\cup BW) = \\dfrac{4}{10}\\times\\dfrac{6}{9} + \\dfrac{6}{10}\\times\\dfrac{4}{9} = \\dfrac{48}{90} = \\mathbf{\\dfrac{8}{15}}$.</p>`
+      },
+      {
+        year: '1999', hint: 'Sum all four disjoint regions in the Venn diagram to $42$ to solve for $x$. For (b), restrict the sample space to $14 + x + 12$ students.', exam: 'HKCEE', qNo: 'Paper 1 Q10', marks: '6 marks', hasDiagram: true,
+        question: 'The Venn diagram below shows the numbers of students in a class of $42$ who play Basketball ($B$) and Football ($F$):',
+        svg: `<svg viewBox="0 0 280 120" class="w-full max-w-xs h-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1.5">
+          <rect x="8" y="8" width="264" height="104" rx="10" fill="none" stroke="#64748b" stroke-width="1.4" />
+          <circle cx="110" cy="60" r="38" fill="#6366f1" fill-opacity="0.2" stroke="#4f46e5" stroke-width="1.8" />
+          <circle cx="165" cy="60" r="38" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="1.8" />
+          <text x="92" y="64" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" font-weight="bold" fill="#4338ca">14</text>
+          <text x="138" y="64" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" font-style="italic" font-weight="bold" fill="#d97706">x</text>
+          <text x="184" y="64" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" font-weight="bold" fill="#047857">12</text>
+          <text x="245" y="98" text-anchor="middle" font-size="10.5" font-family="STIX Two Text, serif" fill="#64748b">10</text>
+        </svg>`,
+        prompt: '(a) Find $x$. (b) A student is chosen at random. Find the probability that the student plays Basketball given that the student plays at least one of the two sports.',
+        solution: `<p><strong>(a)</strong> $14 + x + 12 + 10 = 42 \\implies \\mathbf{x = 6}$.</p><p><strong>(b)</strong> Number playing at least one sport $= 14 + 6 + 12 = 32$. Number playing Basketball $= 14 + 6 = 20$. Probability $= \\dfrac{20}{32} = \\mathbf{\\dfrac{5}{8}}$.</p>`
+      },
+      {
+        year: '2000', hint: "Out of $2^3 = 8$ outcomes, count those with two $H$'s. For (b), use $1 - P(\\text{neither game gets } 2 \\text{ Heads})$.", exam: 'HKCEE', qNo: 'Paper 1 Q9', marks: '5 marks', hasDiagram: false,
+        question: 'Three fair coins are tossed simultaneously.',
+        svg: '',
+        prompt: '(a) List all possible outcomes or find the probability of obtaining exactly two Heads. (b) If the game is repeated twice independently, find the probability of obtaining exactly two Heads in at least one of the two games.',
+        solution: `<p><strong>(a)</strong> Out of $2^3 = 8$ outcomes, $\\{HHT, HTH, THH\\}$ give $2$ Heads, so $P = \\mathbf{\\dfrac{3}{8}}$.</p><p><strong>(b)</strong> $P(\\text{at least once}) = 1 - \\left(1 - \\dfrac{3}{8}\\right)^2 = 1 - \\dfrac{25}{64} = \\mathbf{\\dfrac{39}{64}}$.</p>`
+      },
+      {
+        year: '2001', hint: 'Each question has $P(\\text{correct}) = \\frac{1}{4}$ and $P(\\text{wrong}) = \\frac{3}{4}$. For (b), add the probabilities of $2$ correct and $3$ correct.', exam: 'HKCEE', qNo: 'Paper 1 Q11', marks: '6 marks', hasDiagram: false,
+        question: 'In a multiple-choice test, each question has $4$ options of which only $1$ is correct. A student guesses the answers to $3$ questions independently.',
+        svg: '',
+        prompt: '(a) Find the probability that the student answers all $3$ questions wrongly. (b) Find the probability that the student answers at least $2$ questions correctly.',
+        solution: `<p><strong>(a)</strong> $P(\\text{all wrong}) = \\left(\\dfrac{3}{4}\\right)^3 = \\mathbf{\\dfrac{27}{64}}$.</p><p><strong>(b)</strong> $P(X \\ge 2) = C^3_2\\left(\\dfrac{1}{4}\\right)^2\\left(\\dfrac{3}{4}\\right) + \\left(\\dfrac{1}{4}\\right)^3 = \\dfrac{9}{64} + \\dfrac{1}{64} = \\dfrac{10}{64} = \\mathbf{\\dfrac{5}{32}}$.</p>`
+      },
+      {
+        year: '2002', hint: 'Compare the area of $\\triangle EBC$ ($\\frac{1}{2} \\times \\text{base} \\times \\text{height}$) with the area of rectangle $ABCD$ ($\\text{base} \\times \\text{height}$).', exam: 'HKCEE', qNo: 'Paper 1 Q10', marks: '5 marks', hasDiagram: true,
+        question: 'The grid below consists of $6$ identical unit squares. A point $P$ is chosen at random inside the $3 \\times 2$ rectangle $ABCD$:',
+        svg: `<svg viewBox="0 0 260 135" class="w-full max-w-xs h-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2">
+          <rect x="40" y="20" width="180" height="90" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+          <line x1="100" y1="20" x2="100" y2="110" stroke="#94a3b8" stroke-dasharray="3 2" />
+          <line x1="160" y1="20" x2="160" y2="110" stroke="#94a3b8" stroke-dasharray="3 2" />
+          <line x1="40" y1="65" x2="220" y2="65" stroke="#94a3b8" stroke-dasharray="3 2" />
+          <polygon points="40,110 220,110 100,20" fill="#10b981" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" />
+          <text x="32" y="18" font-size="10" font-family="STIX Two Text, serif" font-style="italic" fill="#4f46e5">A</text>
+          <text x="224" y="18" font-size="10" font-family="STIX Two Text, serif" font-style="italic" fill="#4f46e5">D</text>
+          <text x="32" y="120" font-size="10" font-family="STIX Two Text, serif" font-style="italic" fill="#4f46e5">B</text>
+          <text x="224" y="120" font-size="10" font-family="STIX Two Text, serif" font-style="italic" fill="#4f46e5">C</text>
+        </svg>`,
+        prompt: 'Find the probability that $P$ lies inside the shaded triangle $\\triangle EBC$ where $E$ is on $AD$.',
+        solution: `<p>Since $\\triangle EBC$ shares the base $BC = 3$ and height $AB = 2$ with rectangle $ABCD$, $\\text{Area}(\\triangle EBC) = \\dfrac{1}{2}(3)(2) = 3 = \\dfrac{1}{2}\\text{Area}(ABCD)$. Thus $P = \\mathbf{\\dfrac{1}{2}}$.</p>`
+      },
+      {
+        year: '2003', hint: 'An odd sum requires one odd number and one even number ($C^3_1 \\times C^2_1$). For (b), list the pairs that include card $2$.', exam: 'HKCEE', qNo: 'Paper 1 Q11', marks: '6 marks', hasDiagram: false,
+        question: 'Five cards are numbered $1, 2, 3, 4, 5$. Two cards are drawn simultaneously at random.',
+        svg: '',
+        prompt: '(a) Find the probability that the sum of the two numbers drawn is odd. (b) Given that the sum of the two numbers drawn is odd, find the probability that one of the cards is numbered $2$.',
+        solution: `<p><strong>(a)</strong> Odd sum requires $1$ odd ($1,3,5$) and $1$ even ($2,4$): $P = \\dfrac{C^3_1 \\times C^2_1}{C^5_2} = \\dfrac{6}{10} = \\mathbf{\\dfrac{3}{5}}$.</p><p><strong>(b)</strong> Out of the $6$ odd-sum pairs, those containing $2$ are $\\{1,2\\}, \\{2,3\\}, \\{2,5\\}$ ($3$ pairs). Conditional probability $= \\dfrac{3}{6} = \\mathbf{\\dfrac{1}{2}}$.</p>`
+      },
+      {
+        year: '2004', hint: 'Since the buses are independent, $P(A \\cap B) = P(A)P(B)$. For (b), consider ($A$ on time, $B$ late) or ($A$ late, $B$ on time).', exam: 'HKCEE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'The probabilities that Bus $A$ and Bus $B$ arrive on time are $0.8$ and $0.7$ respectively (independently).',
+        svg: '',
+        prompt: '(a) Find the probability that both buses arrive on time. (b) Find the probability that exactly one of the two buses arrives on time.',
+        solution: `<p><strong>(a)</strong> $P(A \\cap B) = 0.8 \\times 0.7 = \\mathbf{0.56}$.</p><p><strong>(b)</strong> $P(\\text{exactly one}) = 0.8(1 - 0.7) + (1 - 0.8)(0.7) = 0.24 + 0.14 = \\mathbf{0.38}$.</p>`
+      },
+      {
+        year: '2005', hint: 'Use combinations $C^n_r$ out of $C^{10}_3$ total selections. For (b), use $1 - P(\\text{all } 3 \\text{ pens are red})$.', exam: 'HKCEE', qNo: 'Paper 1 Q11', marks: '6 marks', hasDiagram: false,
+        question: 'A box contains $6$ red pens and $4$ blue pens. Peter draws $3$ pens at random simultaneously.',
+        svg: '',
+        prompt: '(a) Find the probability that all $3$ pens are red. (b) Find the probability that at least $1$ blue pen is drawn.',
+        solution: `<p><strong>(a)</strong> $P(3R) = \\dfrac{C^6_3}{C^{10}_3} = \\dfrac{20}{120} = \\mathbf{\\dfrac{1}{6}}$.</p><p><strong>(b)</strong> $P(\\ge 1B) = 1 - P(3R) = 1 - \\dfrac{1}{6} = \\mathbf{\\dfrac{5}{6}}$.</p>`
+      },
+      {
+        year: '2006', hint: "Draw a two-stage tree diagram: $P(D) = P(M_1)P(D \\mid M_1) + P(M_2)P(D \\mid M_2)$, then apply Bayes' theorem $P(M_2 \\mid D) = \\dfrac{P(M_2 \\cap D)}{P(D)}$.", exam: 'HKCEE', qNo: 'Paper 1 Q12', marks: '7 marks', hasDiagram: false,
+        question: 'In a factory, Machines $M_1$ and $M_2$ produce $60\\%$ and $40\\%$ of the total output respectively. The defective rates of $M_1$ and $M_2$ are $2\\%$ and $5\\%$ respectively.',
+        svg: '',
+        prompt: '(a) Find the probability that a randomly selected item is defective. (b) Given that a selected item is defective, find the probability that it was produced by Machine $M_2$.',
+        solution: `<p><strong>(a)</strong> $P(D) = 0.60(0.02) + 0.40(0.05) = 0.012 + 0.020 = \\mathbf{0.032}$.</p><p><strong>(b)</strong> $P(M_2 \\mid D) = \\dfrac{0.020}{0.032} = \\dfrac{20}{32} = \\mathbf{\\dfrac{5}{8}}$.</p>`
+      },
+      {
+        year: '2007', hint: 'More boys than girls in a team of $3$ means either $(3B, 0G)$ or $(2B, 1G)$. Divide by $C^9_3$.', exam: 'HKCEE', qNo: 'Paper 1 Q11', marks: '6 marks', hasDiagram: false,
+        question: 'There are $5$ boys and $4$ girls in a club. A team of $3$ students is formed at random.',
+        svg: '',
+        prompt: '(a) Find the probability that the team consists of $3$ boys. (b) Find the probability that the team consists of more boys than girls.',
+        solution: `<p><strong>(a)</strong> $P(3B) = \\dfrac{C^5_3}{C^9_3} = \\dfrac{10}{84} = \\mathbf{\\dfrac{5}{42}}$.</p><p><strong>(b)</strong> More boys than girls means $(3B, 0G)$ or $(2B, 1G)$: $P = \\dfrac{C^5_3 + C^5_2 C^4_1}{C^9_3} = \\dfrac{10 + 40}{84} = \\dfrac{50}{84} = \\mathbf{\\dfrac{25}{42}}$.</p>`
+      },
+      {
+        year: '2008', hint: 'For (a), the first die has $6$ choices, the second has $5$, and the third has $4$. For (b), a product is odd only when all factors are odd.', exam: 'HKCEE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'Three fair dice are thrown once.',
+        svg: '',
+        prompt: '(a) Find the probability that the three numbers shown are all different. (b) Find the probability that the product of the three numbers shown is odd.',
+        solution: `<p><strong>(a)</strong> $P(\\text{all different}) = \\dfrac{6 \\times 5 \\times 4}{6^3} = \\dfrac{120}{216} = \\mathbf{\\dfrac{5}{9}}$.</p><p><strong>(b)</strong> Product is odd $\\iff$ all $3$ dice show odd numbers ($1,3,5$): $P = \\left(\\dfrac{3}{6}\\right)^3 = \\mathbf{\\dfrac{1}{8}}$.</p>`
+      },
+      {
+        year: '2009', hint: 'Set $\\dfrac{n}{n+4} \\times \\dfrac{n-1}{n+3} = \\dfrac{1}{3}$ to form a quadratic equation in $n$. For (b), add $P(RR) + P(GG)$.', exam: 'HKCEE', qNo: 'Paper 1 Q11', marks: '6 marks', hasDiagram: false,
+        question: 'A bag contains $n$ red balls and $4$ green balls. Two balls are drawn at random without replacement. It is given that the probability of drawing two red balls is $\\frac{1}{3}$.',
+        svg: '',
+        prompt: '(a) Find $n$. (b) Find the probability that the two balls drawn are of the same colour.',
+        solution: `<p><strong>(a)</strong> $\\dfrac{n(n-1)}{(n+4)(n+3)} = \\dfrac{1}{3} \\implies 3n^2 - 3n = n^2 + 7n + 12 \\implies 2n^2 - 10n - 12 = 0 \\implies (n-6)(n+1) = 0 \\implies \\mathbf{n = 6}$.</p><p><strong>(b)</strong> $P(\\text{same}) = P(RR) + P(GG) = \\dfrac{1}{3} + \\dfrac{4 \\times 3}{10 \\times 9} = \\dfrac{1}{3} + \\dfrac{2}{15} = \\mathbf{\\dfrac{7}{15}}$.</p>`
+      },
+      {
+        year: '2010', hint: 'Group the $11$ letters into $9$ distinct letter types (noting B and I appear twice each) to count distinct vs. total $4$-letter combinations.', exam: 'HKCEE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'Four letters are selected at random from the word $\\text{PROBABILITY}$ ($11$ letters: $2$ B\'s, $2$ I\'s, and $7$ distinct single letters).',
+        svg: '',
+        prompt: 'Find the probability that the $4$ selected letters are all distinct (by considering letter frequencies or distinct letter types).',
+        solution: `<p>There are $9$ distinct letter types $\\{P, R, O, B, A, I, L, T, Y\\}$. Choosing $4$ distinct letter types gives $C^9_4 = 126$ combinations, whereas total unrestricted $4$-letter combinations (accounting for repeated B and I) $= C^9_4 + 2 \\cdot C^8_2 + 1 = 126 + 56 + 1 = 183$. Hence $P = \\dfrac{126}{183} = \\mathbf{\\dfrac{42}{61}}$.</p>`
+      },
+      {
+        year: '2011', hint: 'Count the dice pairs summing to $7$ or $11$ ($6+2=8$ pairs) and $2$ or $12$ ($1+1=2$ pairs) out of $36$, then compare $E(\\text{Prize})$ with $\\$12$.', exam: 'HKCEE', qNo: 'Paper 1 Q11', marks: '6 marks', hasDiagram: false,
+        question: 'In a game, a player throws two fair dice. If the sum is $7$ or $11$, the player wins $\\$36$; if the sum is $2$ or $12$, the player wins $\\$72$; otherwise the player wins nothing.',
+        svg: '',
+        prompt: '(a) Find the expected prize won in one game. (b) If the entry fee is $\\$12$, is the game favourable to the player? Explain your answer.',
+        solution: `<p><strong>(a)</strong> $P(\\text{sum } 7 \\text{ or } 11) = \\dfrac{6+2}{36} = \\dfrac{8}{36}$; $P(\\text{sum } 2 \\text{ or } 12) = \\dfrac{1+1}{36} = \\dfrac{2}{36}$. $E(\\text{Prize}) = 36\\left(\\dfrac{8}{36}\\right) + 72\\left(\\dfrac{2}{36}\\right) = 8 + 4 = \\mathbf{\\$12}$.</p><p><strong>(b)</strong> Since $E(\\text{Prize}) = \\$12 = \\text{Entry Fee}$, the game is <strong>fair</strong> (neither favourable nor unfavourable).</p>`
+      },
+
+      // HKDSE 2012 - 2026
+      {
+        year: '2012', hint: 'For (a), sum $C^5_2 + C^4_2 + C^3_2$ and divide by $C^{12}_2$. For (b), divide $P(RR)$ by your answer in (a).', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'A bag contains $5$ red balls, $4$ yellow balls, and $3$ green balls. Two balls are drawn at random without replacement.',
+        svg: '',
+        prompt: '(a) Find the probability that the two balls drawn are of the same colour. (b) Given that the two balls drawn are of the same colour, find the probability that both are red.',
+        solution: `<p><strong>(a)</strong> $P(\\text{same}) = \\dfrac{C^5_2 + C^4_2 + C^3_2}{C^{12}_2} = \\dfrac{10 + 6 + 3}{66} = \\mathbf{\\dfrac{19}{66}}$.</p><p><strong>(b)</strong> $P(RR \\mid \\text{same}) = \\dfrac{10/66}{19/66} = \\mathbf{\\dfrac{10}{19}}$.</p>`
+      },
+      {
+        year: '2013', hint: 'For (a), add the cases $(2G, 2B)$, $(3G, 1B)$, and $(4G, 0B)$. For (b), subtract the all-boys and all-girls cases from $1$.', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'There are $8$ boys and $6$ girls in a committee. $4$ students are selected at random to form a sub-committee.',
+        svg: '',
+        prompt: '(a) Find the probability that the sub-committee consists of at least $2$ girls. (b) Find the probability that the sub-committee consists of both boys and girls.',
+        solution: `<p><strong>(a)</strong> $P(\\ge 2G) = \\dfrac{C^6_2 C^8_2 + C^6_3 C^8_1 + C^6_4}{C^{14}_4} = \\dfrac{15(28) + 20(8) + 15}{1001} = \\dfrac{595}{1001} = \\mathbf{\\dfrac{85}{143}}$.</p><p><strong>(b)</strong> $P(\\text{both}) = 1 - \\dfrac{C^8_4 + C^6_4}{C^{14}_4} = 1 - \\dfrac{70 + 15}{1001} = \\dfrac{916}{1001}$.</p>`
+      },
+      {
+        year: '2014', hint: 'For (a), group the $3$ girls into $1$ unit ($5$ units total $\\to 5! \\times 3!$). For (b), treat the girls as $1$ block and boys as $1$ block ($2!$ orders).', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: '$4$ boys and $3$ girls sit in a row of $7$ seats at random.',
+        svg: '',
+        prompt: '(a) Find the probability that all $3$ girls sit together. (b) Find the probability that the $3$ girls sit next to each other and the $4$ boys also sit next to each other.',
+        solution: `<p><strong>(a)</strong> $P = \\dfrac{5! \\times 3!}{7!} = \\dfrac{6}{7 \\times 6} = \\mathbf{\\dfrac{1}{7}}$.</p><p><strong>(b)</strong> Bundle the $3$ girls as $1$ block and the $4$ boys as $1$ block ($2!$ orders of the two blocks): $P = \\dfrac{2! \\times 3! \\times 4!}{7!} = \\dfrac{2 \\times 6 \\times 24}{5040} = \\mathbf{\\dfrac{2}{35}}$.</p>`
+      },
+      {
+        year: '2015', hint: 'Consider two cases for the transferred card from Box $A$: white ($\\frac{4}{6}$) or black ($\\frac{2}{6}$), which changes Box $B$ to $9$ cards.', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'Box $A$ contains $4$ white cards and $2$ black cards; Box $B$ contains $3$ white cards and $5$ black cards. One card is drawn at random from Box $A$ and placed into Box $B$, and then one card is drawn at random from Box $B$.',
+        svg: '',
+        prompt: '(a) Find the probability that the card drawn from Box $B$ is white. (b) Given that the card drawn from Box $B$ is white, find the probability that the card transferred from Box $A$ was black.',
+        solution: `<p><strong>(a)</strong> $P(W_B) = \\dfrac{4}{6}\\left(\\dfrac{4}{9}\\right) + \\dfrac{2}{6}\\left(\\dfrac{3}{9}\\right) = \\dfrac{16 + 6}{54} = \\dfrac{22}{54} = \\mathbf{\\dfrac{11}{27}}$.</p><p><strong>(b)</strong> $P(B_A \\mid W_B) = \\dfrac{6/54}{22/54} = \\mathbf{\\dfrac{3}{11}}$.</p>`
+      },
+      {
+        year: '2016', hint: 'For (a), David must miss twice then hit: $(\\frac{1}{3})^2(\\frac{2}{3})$. For (b), solve $1 - (\\frac{1}{3})^n > 0.99$ for the smallest integer $n$.', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'In a shooting game, the probabilities that David hits the target on any single shot is $\\frac{2}{3}$. David fires shots independently.',
+        svg: '',
+        prompt: '(a) Find the probability that David hits the target for the first time on his $3\\text{rd}$ shot. (b) Find the minimum number of shots David must fire so that the probability of hitting the target at least once exceeds $0.99$.',
+        solution: `<p><strong>(a)</strong> $P(MMH) = \\left(\\dfrac{1}{3}\\right)^2 \\left(\\dfrac{2}{3}\\right) = \\mathbf{\\dfrac{2}{27}}$.</p><p><strong>(b)</strong> $1 - \\left(\\dfrac{1}{3}\\right)^n > 0.99 \\implies \\left(\\dfrac{1}{3}\\right)^n < 0.01 \\implies 3^n > 100$. Since $3^4 = 81$ and $3^5 = 243$, the minimum number of shots is $\\mathbf{5}$.</p>`
+      },
+      {
+        year: '2017', hint: 'Arrange the $6$ men first ($6!$). For (a), choose $4$ of the $7$ gaps ($P^7_4$). For (b), only the $5$ interior gaps between men are allowed ($P^5_4$).', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'A queue is formed by $6$ men and $4$ women at random.',
+        svg: '',
+        prompt: '(a) Find the probability that no two women stand next to each other. (b) Find the probability that the queue starts and ends with a man, and no two women stand next to each other.',
+        solution: `<p><strong>(a)</strong> Arrange $6$ men first ($6!$), creating $7$ gaps for $4$ women: $P = \\dfrac{6! \\times P^7_4}{10!} = \\dfrac{7 \\times 6 \\times 5 \\times 4}{10 \\times 9 \\times 8 \\times 7} = \\mathbf{\\dfrac{1}{6}}$.</p><p><strong>(b)</strong> With men at both ends, only the $5$ interior gaps between the $6$ men are available for the $4$ women: $P = \\dfrac{6! \\times P^5_4}{10!} = \\dfrac{5 \\times 4 \\times 3 \\times 2}{10 \\times 9 \\times 8 \\times 7} = \\mathbf{\\dfrac{1}{42}}$.</p>`
+      },
+      {
+        year: '2018', hint: 'For (a), ball $3$ is fixed and the other $2$ balls must come from $\\{4, 5, \\dots, 10\\}$. For (b), an even sum needs $3$ evens or ($1$ even, $2$ odds).', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'There are $10$ balls numbered $1$ to $10$ in a bag. Three balls are drawn simultaneously at random.',
+        svg: '',
+        prompt: '(a) Find the probability that the smallest number drawn is $3$. (b) Find the probability that the sum of the three numbers drawn is even.',
+        solution: `<p><strong>(a)</strong> Choose ball $3$ and $2$ balls from $\\{4, 5, 6, 7, 8, 9, 10\\}$ ($7$ balls): $P = \\dfrac{C^7_2}{C^{10}_3} = \\dfrac{21}{120} = \\mathbf{\\dfrac{7}{40}}$.</p><p><strong>(b)</strong> Even sum requires $3$ evens or ($1$ even, $2$ odds): $P = \\dfrac{C^5_3 + C^5_1 C^5_2}{C^{10}_3} = \\dfrac{10 + 50}{120} = \\mathbf{\\dfrac{1}{2}}$.</p>`
+      },
+      {
+        year: '2019', hint: 'For (a), Amy misses ($\\frac{2}{3}$) and Ben rolls $3$ or $6$ ($\\frac{1}{3}$). For (b), sum the infinite geometric series $\\frac{1}{3} + (\\frac{2}{3})^2(\\frac{1}{3}) + \\dots$.', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'Amy and Ben play a game by taking turns rolling a fair die, with Amy rolling first. The first player who rolls a multiple of $3$ ($3$ or $6$) wins the game.',
+        svg: '',
+        prompt: '(a) Find the probability that Ben wins on his first roll. (b) Find the probability that Amy wins the game.',
+        solution: `<p><strong>(a)</strong> $p = \\dfrac{2}{6} = \\dfrac{1}{3}$. Ben wins on his $1\\text{st}$ roll $\\implies$ Amy fails, then Ben succeeds: $P = \\dfrac{2}{3} \\times \\dfrac{1}{3} = \\mathbf{\\dfrac{2}{9}}$.</p><p><strong>(b)</strong> $P(\\text{Amy wins}) = \\dfrac{1}{3} + \\left(\\dfrac{2}{3}\\right)^2\\left(\\dfrac{1}{3}\\right) + \\left(\\dfrac{2}{3}\\right)^4\\left(\\dfrac{1}{3}\\right) + \\dots = \\dfrac{1/3}{1 - 4/9} = \\mathbf{\\dfrac{3}{5}}$.</p>`
+      },
+      {
+        year: '2020', hint: 'Total passwords $= P^8_4$. For (b), fix the first character from $5$ letters, the last from $3$ digits, and permute $2$ from the remaining $6$ characters.', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'A password consists of $4$ distinct characters chosen from the $5$ letters $\\{A, B, C, D, E\\}$ and $3$ digits $\\{1, 2, 3\\}$.',
+        svg: '',
+        prompt: '(a) How many different $4$-character passwords can be formed? (b) If a $4$-character password is formed at random, find the probability that it begins with a letter and ends with a digit.',
+        solution: `<p><strong>(a)</strong> Total characters $= 8$. Number of passwords $= P^8_4 = 8 \\times 7 \\times 6 \\times 5 = \\mathbf{1680}$.</p><p><strong>(b)</strong> Choose $1\\text{st}$ char from $5$ letters ($5$ ways), last char from $3$ digits ($3$ ways), and middle $2$ chars from remaining $6$ characters ($P^6_2 = 30$ ways): $P = \\dfrac{5 \\times 3 \\times 30}{1680} = \\dfrac{450}{1680} = \\mathbf{\\dfrac{15}{56}}$.</p>`
+      },
+      {
+        year: '2021', hint: 'For (a), sum the cases $(3G, 1S)$ and $(4G, 0S)$ divided by $C^{12}_4$. For (b), divide $P(4G)$ by $P(\\ge 3G)$.', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'A bag contains $7$ gold coins and $5$ silver coins. Four coins are drawn at random simultaneously.',
+        svg: '',
+        prompt: '(a) Find the probability that at least $3$ gold coins are drawn. (b) Given that at least $3$ gold coins are drawn, find the probability that all $4$ coins are gold.',
+        solution: `<p><strong>(a)</strong> $P(\\ge 3G) = \\dfrac{C^7_3 C^5_1 + C^7_4}{C^{12}_4} = \\dfrac{35(5) + 35}{495} = \\dfrac{210}{495} = \\mathbf{\\dfrac{14}{33}}$.</p><p><strong>(b)</strong> $P(4G \\mid \\ge 3G) = \\dfrac{35}{210} = \\mathbf{\\dfrac{1}{6}}$.</p>`
+      },
+      {
+        year: '2022', hint: 'Build a $2 \\times 2$ probability table or tree: $P(\\text{Boy}) = 0.45(0.60) + 0.55(0.40)$. Then use $P(\\text{Glasses} \\mid \\text{Girl}) = \\dfrac{P(\\text{Glasses} \\cap \\text{Girl})}{P(\\text{Girl})}$.', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'In a school, $45\\%$ of students wear glasses. Among students who wear glasses, $60\\%$ are boys; among students who do not wear glasses, $40\\%$ are boys.',
+        svg: '',
+        prompt: '(a) A student is chosen at random. Find the probability that the student is a boy. (b) Given that a randomly chosen student is a girl, find the probability that she wears glasses.',
+        solution: `<p><strong>(a)</strong> $P(\\text{Boy}) = 0.45(0.60) + 0.55(0.40) = 0.27 + 0.22 = \\mathbf{0.49}$.</p><p><strong>(b)</strong> $P(\\text{Girl}) = 1 - 0.49 = 0.51$. $P(\\text{Glasses} \\cap \\text{Girl}) = 0.45(0.40) = 0.18$. Hence $P(\\text{Glasses} \\mid \\text{Girl}) = \\dfrac{0.18}{0.51} = \\mathbf{\\dfrac{6}{17}}$.</p>`
+      },
+      {
+        year: '2023', hint: 'Divide the regular hexagon of side $6\\text{ cm}$ into $6$ equilateral triangles of area $\\frac{\\sqrt{3}}{4}(6^2)$ each, and subtract from $\\pi(6^2)$.', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: true,
+        question: 'The figure shows a regular hexagon $ABCDEF$ inscribed in a circle of radius $6\\text{ cm}$. A point is chosen uniformly at random inside the circle:',
+        svg: `<svg viewBox="0 0 210 140" class="w-full max-w-[200px] h-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1.5">
+          <circle cx="105" cy="70" r="56" fill="#6366f1" fill-opacity="0.22" stroke="#4f46e5" stroke-width="2" />
+          <polygon points="161,70 133,118.5 77,118.5 49,70 77,21.5 133,21.5" fill="#ffffff" class="dark:fill-slate-900" stroke="#059669" stroke-width="2" />
+          <text x="105" y="74" text-anchor="middle" font-size="9.5" font-family="STIX Two Text, serif" fill="#059669">Hexagon</text>
+        </svg>`,
+        prompt: 'Find the probability that the point lies in the shaded region outside the regular hexagon (leave your answer in terms of $\\pi$ and $\\sqrt{3}$).',
+        solution: `<p>Area of circle $= \\pi(6^2) = 36\\pi$. Area of regular hexagon $= 6 \\times \\dfrac{\\sqrt{3}}{4}(6^2) = 54\\sqrt{3}$. Thus $P(\\text{Shaded}) = \\dfrac{36\\pi - 54\\sqrt{3}}{36\\pi} = \\mathbf{1 - \\dfrac{3\\sqrt{3}}{2\\pi}}$.</p>`
+      },
+      {
+        year: '2024', hint: 'For (a), choose $2$ whole couples out of $6$ ($C^6_2$). For (b), choose $4$ distinct couples ($C^6_4$) and pick $1$ spouse from each ($2^4$).', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'Six couples ($12$ people) attend a banquet. Four people are selected at random to receive door prizes.',
+        svg: '',
+        prompt: '(a) Find the probability that the $4$ winners form $2$ married couples. (b) Find the probability that no two winners are married to each other.',
+        solution: `<p><strong>(a)</strong> Choose $2$ couples out of $6$: $P = \\dfrac{C^6_2}{C^{12}_4} = \\dfrac{15}{495} = \\mathbf{\\dfrac{1}{33}}$.</p><p><strong>(b)</strong> Choose $4$ distinct couples ($C^6_4$) and pick $1$ person from each ($2^4$): $P = \\dfrac{C^6_4 \\times 2^4}{C^{12}_4} = \\dfrac{15 \\times 16}{495} = \\dfrac{240}{495} = \\mathbf{\\dfrac{16}{33}}$.</p>`
+      },
+      {
+        year: '2025', hint: 'For (a), multiply the sequential probabilities $\\frac{4}{12} \\times \\frac{5}{11} \\times \\frac{3}{10}$. For (b), add $C^4_3 + C^5_3 + C^3_3$ and divide by $C^{12}_3$.', exam: 'HKDSE', qNo: 'Paper 1 Q12', marks: '6 marks', hasDiagram: false,
+        question: 'A bag contains $4$ red, $5$ blue, and $3$ yellow marbles. Three marbles are drawn one by one without replacement.',
+        svg: '',
+        prompt: '(a) Find the probability that the first marble is red, the second is blue, and the third is yellow. (b) Find the probability that the three marbles drawn are of the same colour.',
+        solution: `<p><strong>(a)</strong> $P(RBY) = \\dfrac{4}{12} \\times \\dfrac{5}{11} \\times \\dfrac{3}{10} = \\dfrac{60}{1320} = \\mathbf{\\dfrac{1}{22}}$.</p><p><strong>(b)</strong> $P(\\text{same}) = \\dfrac{C^4_3 + C^5_3 + C^3_3}{C^{12}_3} = \\dfrac{4 + 10 + 1}{220} = \\dfrac{15}{220} = \\mathbf{\\dfrac{3}{44}}$.</p>`
+      },
+      {
+        year: '2026', hint: 'Total ordered relays $= P^9_4$. For (a), assign $2$ boys to ends ($P^5_2$) and $2$ others to middle ($P^7_2$). For (b), count $BGBG$ and $GBGB$.', exam: 'HKDSE', qNo: 'Paper 1 Q13', marks: '7 marks', hasDiagram: false,
+        question: 'In a relay squad of $5$ boys and $4$ girls, $4$ runners are chosen and arranged in a running order ($1\\text{st}$ leg to $4\\text{th}$ leg) at random.',
+        svg: '',
+        prompt: '(a) Find the probability that the $1\\text{st}$ leg and $4\\text{th}$ leg are both run by boys. (b) Find the probability that boys and girls alternate in the $4$-leg relay.',
+        solution: `<p><strong>(a)</strong> Choose $2$ boys for ends ($P^5_2 = 20$) and $2$ runners from remaining $7$ for middle legs ($P^7_2 = 42$), out of $P^9_4 = 3024$: $P = \\dfrac{20 \\times 42}{3024} = \\mathbf{\\dfrac{5}{18}}$.</p><p><strong>(b)</strong> Alternating patterns are $BGBG$ or $GBGB$: $2 \\times P^5_2 \\times P^4_2 = 2 \\times 20 \\times 12 = 480$. Thus $P = \\dfrac{480}{3024} = \\mathbf{\\dfrac{10}{63}}$.</p>`
+      }
+    ];
+
+    function renderPaper1(filter = 'all') {
+      const container = document.getElementById('p1QuestionsContainer');
+      const filtered = conventionalQuestions.filter(q => {
+        if (filter === 'all') return true;
+        if (filter === 'hkcee') return q.exam === 'HKCEE';
+        if (filter === 'hkdse') return q.exam === 'HKDSE';
+        if (filter === 'diagram') return q.hasDiagram;
+        return true;
+      });
+
+      container.innerHTML = filtered.map(q => `
+        <article class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${q.exam === 'HKCEE' ? 'bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-300' : 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300'}">${q.exam} ${q.year}</span>
+              <span class="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">${q.qNo}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${q.marks}</span>
+          </div>
+          <div class="${q.svg ? 'grid grid-cols-1 md:grid-cols-12 gap-4 items-center' : ''}">
+            <div class="${q.svg ? 'md:col-span-8' : ''} space-y-2">
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${q.question}</p>
+              <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">${q.prompt}</p>
+            </div>
+            ${q.svg ? `<div class="md:col-span-4 flex justify-center">${q.svg}</div>` : ''}
+          </div>
+          ${q.hint ? `
+            <div>
+              <button type="button" onclick="toggleHintBox(this)" class="hint-btn">💡 Hint</button>
+              <div class="hint-box hidden">${q.hint}</div>
+            </div>
+          ` : ''}
+          <details class="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/25 p-3.5 text-xs sm:text-sm">
+            <summary class="cursor-pointer font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
+              <span>📋 Marking Scheme &amp; Full Step-by-Step Solution</span>
+              <span class="text-[11px] font-mono">Click to toggle</span>
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-emerald-200/70 dark:border-emerald-900/50 space-y-1.5 text-slate-700 dark:text-slate-200 leading-relaxed">
+              ${q.solution}
+            </div>
+          </details>
+        </article>
+      `).join('');
+      typesetMath(container);
+    }
+
+    document.querySelectorAll('.p1-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.p1-filter-btn').forEach(b => {
+          b.className = 'p1-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        });
+        btn.className = 'p1-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white';
+        renderPaper1(btn.dataset.filter);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 12. CHAPTER 05: YEAR-BY-YEAR PAPER 2 MCQs (1997-2026, ALL 30 YEARS)
+    // -------------------------------------------------------------------------
+    const paper2MCQs = [
+      // HKCEE 1997 - 2011
+      {
+        id: 'mc_1997', hint: 'List all ordered pairs $(a, b)$ of two dice whose sum is $9$ out of $36$ total outcomes.', year: 'HKCEE 1997 P2 Q28', exam: 'hkcee', cat: 'conditional',
+        q: 'Two fair dice are thrown. Find the probability that the sum of the two numbers shown is $9$.',
+        options: ['$\\frac{1}{6}$', '$\\frac{1}{9}$', '$\\frac{1}{12}$', '$\\frac{2}{9}$'],
+        ans: 1,
+        exp: 'Favourable pairs: $(3,6), (4,5), (5,4), (6,3)$ ($4$ out of $36$). $P = \\dfrac{4}{36} = \\dfrac{1}{9}$.'
+      },
+      {
+        id: 'mc_1998', hint: 'Multiply the probability of drawing a red ball on the $1\\text{st}$ draw ($\\frac{3}{8}$) by the conditional probability on the $2\\text{nd}$ draw ($\\frac{2}{7}$).', year: 'HKCEE 1998 P2 Q29', exam: 'hkcee', cat: 'conditional',
+        q: 'A bag contains $3$ red balls and $5$ white balls. Two balls are drawn at random without replacement. Find the probability that both balls are red.',
+        options: ['$\\frac{9}{64}$', '$\\frac{3}{28}$', '$\\frac{3}{32}$', '$\\frac{6}{56}$'],
+        ans: 1,
+        exp: '$P(RR) = \\dfrac{3}{8} \\times \\dfrac{2}{7} = \\dfrac{6}{56} = \\dfrac{3}{28}$.'
+      },
+      {
+        id: 'mc_1999', hint: 'Let the circle radius be $r$, so the square has side $2r$. Compute $\\dfrac{\\text{Area}(\\text{Square}) - \\text{Area}(\\text{Circle})}{\\text{Area}(\\text{Square})}$.', year: 'HKCEE 1999 P2 Q30', exam: 'hkcee', cat: 'geometric',
+        q: 'The figure shows a circle inscribed in a square. A dart hits the square at random. Find the probability that it hits the shaded region outside the circle.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 rounded-lg bg-slate-50 dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
+          <rect x="12" y="12" width="96" height="96" fill="#6366f1" fill-opacity="0.28" stroke="#4f46e5" stroke-width="1.8" />
+          <circle cx="60" cy="60" r="48" fill="#ffffff" class="dark:fill-slate-900" stroke="#4f46e5" stroke-width="1.8" />
+        </svg>`,
+        options: ['$\\frac{\\pi}{4}$', '$1 - \\frac{\\pi}{4}$', '$1 - \\frac{\\pi}{2}$', '$\\frac{4 - \\pi}{2}$'],
+        ans: 1,
+        exp: '$P(\\text{Outside circle}) = \\dfrac{(2r)^2 - \\pi r^2}{(2r)^2} = 1 - \\dfrac{\\pi}{4}$.'
+      },
+      {
+        id: 'mc_2000', hint: 'Use the complement rule: $1 - P(\\text{all three coins show Tails})$.', year: 'HKCEE 2000 P2 Q28', exam: 'hkcee', cat: 'conditional',
+        q: 'Three fair coins are tossed. Find the probability of getting at least one Head.',
+        options: ['$\\frac{1}{8}$', '$\\frac{3}{8}$', '$\\frac{7}{8}$', '$\\frac{1}{2}$'],
+        ans: 2,
+        exp: '$P(\\ge 1H) = 1 - P(TTT) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$.'
+      },
+      {
+        id: 'mc_2001', hint: 'For mutually exclusive events, $P(A \\cap B) = 0$, so $P(A \\cup B) = P(A) + P(B)$.', year: 'HKCEE 2001 P2 Q31', exam: 'hkcee', cat: 'conditional',
+        q: 'If $A$ and $B$ are mutually exclusive events with $P(A) = 0.3$ and $P(B) = 0.5$, find $P(A \\cup B)$.',
+        options: ['$0.15$', '$0.65$', '$0.80$', '$0.20$'],
+        ans: 2,
+        exp: 'Since $A \\cap B = \\emptyset$, $P(A \\cup B) = P(A) + P(B) = 0.3 + 0.5 = 0.80$.'
+      },
+      {
+        id: 'mc_2002', hint: 'Convert each sector angle $\\theta$ into probability $\\dfrac{\\theta}{360^\\circ}$ and compute $\\sum (\\text{Prize} \\times P)$.', year: 'HKCEE 2002 P2 Q29', exam: 'hkcee', cat: 'geometric',
+        q: 'In a lucky draw, a wheel is divided into sectors of $30^\\circ, 90^\\circ,$ and $240^\\circ$ paying $\\$60, \\$20,$ and $\\$0$ respectively. Find the expected gain per spin.',
+        options: ['$\\$10$', '$\\$15$', '$\\$20$', '$\\$40$'],
+        ans: 0,
+        exp: '$E = 60\\left(\\dfrac{30}{360}\\right) + 20\\left(\\dfrac{90}{360}\\right) + 0 = 5 + 5 = \\$10$.'
+      },
+      {
+        id: 'mc_2003', hint: 'An integer is even if and only if its units digit is even ($2$ or $4$ out of the $5$ available digits).', year: 'HKCEE 2003 P2 Q32', exam: 'hkcee', cat: 'counting',
+        q: 'A $3$-digit number is formed at random from the digits $1, 2, 3, 4, 5$ without repetition. Find the probability that the number formed is even.',
+        options: ['$\\frac{1}{5}$', '$\\frac{2}{5}$', '$\\frac{3}{5}$', '$\\frac{1}{2}$'],
+        ans: 1,
+        exp: 'The units digit must be $2$ or $4$ ($2$ choices out of $5$), so $P(\\text{even}) = \\dfrac{2}{5}$.'
+      },
+      {
+        id: 'mc_2004', hint: 'Use $P(\\text{passes at least one}) = 1 - P(\\text{fails Maths}) \\times P(\\text{fails English})$.', year: 'HKCEE 2004 P2 Q30', exam: 'hkcee', cat: 'conditional',
+        q: 'The probability that Tom passes Mathematics is $0.7$ and the probability that he passes English is $0.8$ (independently). Find the probability that he passes at least one subject.',
+        options: ['$0.56$', '$0.94$', '$0.06$', '$0.38$'],
+        ans: 1,
+        exp: '$P(\\ge 1) = 1 - (1 - 0.7)(1 - 0.8) = 1 - 0.06 = 0.94$.'
+      },
+      {
+        id: 'mc_2005', hint: 'Use the complement: the product of two integers is odd only when both integers are odd ($1, 3,$ or $5$).', year: 'HKCEE 2005 P2 Q33', exam: 'hkcee', cat: 'counting',
+        q: 'Two numbers are drawn at random without replacement from $\\{1, 2, 3, 4, 5, 6\\}$. Find the probability that their product is even.',
+        options: ['$\\frac{1}{5}$', '$\\frac{4}{5}$', '$\\frac{3}{4}$', '$\\frac{1}{2}$'],
+        ans: 1,
+        exp: 'Product is odd only if both numbers are odd ($1,3,5$): $P(\\text{odd}) = \\dfrac{C^3_2}{C^6_2} = \\dfrac{3}{15} = \\dfrac{1}{5}$. Thus $P(\\text{even}) = 1 - \\dfrac{1}{5} = \\dfrac{4}{5}$.'
+      },
+      {
+        id: 'mc_2006', hint: 'After $1$ defective bulb is removed, $3$ defective and $6$ good bulbs remain in the box.', year: 'HKCEE 2006 P2 Q31', exam: 'hkcee', cat: 'conditional',
+        q: 'A box contains $4$ defective bulbs and $6$ good bulbs. Two bulbs are selected at random without replacement. Given that the first bulb is defective, find the probability that the second bulb is good.',
+        options: ['$\\frac{3}{5}$', '$\\frac{2}{3}$', '$\\frac{4}{15}$', '$\\frac{8}{15}$'],
+        ans: 1,
+        exp: 'After removing $1$ defective bulb, $6$ good and $3$ defective bulbs remain ($9$ total). $P(G_2 \\mid D_1) = \\dfrac{6}{9} = \\dfrac{2}{3}$.'
+      },
+      {
+        id: 'mc_2007', hint: 'Subtract the inner circle area $\\pi(2^2)$ from the outer circle area $\\pi(5^2)$, then divide by $\\pi(5^2)$.', year: 'HKCEE 2007 P2 Q32', exam: 'hkcee', cat: 'geometric',
+        q: 'Two concentric circles have radii $2\\text{ cm}$ and $5\\text{ cm}$. A point is chosen at random inside the larger circle. Find the probability that it lies in the ring between the two circles.',
+        options: ['$\\frac{3}{5}$', '$\\frac{4}{25}$', '$\\frac{21}{25}$', '$\\frac{9}{25}$'],
+        ans: 2,
+        exp: '$P(\\text{Ring}) = \\dfrac{\\pi(5^2 - 2^2)}{\\pi(5^2)} = \\dfrac{21}{25}$.'
+      },
+      {
+        id: 'mc_2008', hint: 'Place $A$ and $B$ at the two ends ($2!$ ways) and arrange $C, D$ in the middle ($2!$ ways), out of $4!$ total permutations.', year: 'HKCEE 2008 P2 Q34', exam: 'hkcee', cat: 'counting',
+        q: 'Four students $A, B, C, D$ are arranged in a row at random. Find the probability that $A$ and $B$ stand at the two ends of the row.',
+        options: ['$\\frac{1}{12}$', '$\\frac{1}{6}$', '$\\frac{1}{4}$', '$\\frac{1}{3}$'],
+        ans: 1,
+        exp: '$P = \\dfrac{2! \\times 2!}{4!} = \\dfrac{4}{24} = \\dfrac{1}{6}$.'
+      },
+      {
+        id: 'mc_2009', hint: 'Find $n(C \\cup B) = 20 + 15 - 7 = 28$ first, then subtract from $36$ to get the number joining neither.', year: 'HKCEE 2009 P2 Q33', exam: 'hkcee', cat: 'conditional',
+        q: 'In a class of $36$ students, $20$ join the Choir, $15$ join the Band, and $7$ join both. Find the probability that a randomly selected student joins neither.',
+        options: ['$\\frac{2}{9}$', '$\\frac{7}{36}$', '$\\frac{7}{9}$', '$\\frac{1}{4}$'],
+        ans: 0,
+        exp: '$n(C \\cup B) = 20 + 15 - 7 = 28$. Neither $= 36 - 28 = 8$. $P = \\dfrac{8}{36} = \\dfrac{2}{9}$.'
+      },
+      {
+        id: 'mc_2010', hint: 'Use the complement: $1 - P(\\text{all } 3 \\text{ members are boys}) = 1 - \\dfrac{C^4_3}{C^7_3}$.', year: 'HKCEE 2010 P2 Q35', exam: 'hkcee', cat: 'counting',
+        q: 'A committee of $3$ is formed at random from $4$ boys and $3$ girls. Find the probability that at least $1$ girl is included.',
+        options: ['$\\frac{4}{35}$', '$\\frac{31}{35}$', '$\\frac{18}{35}$', '$\\frac{3}{7}$'],
+        ans: 1,
+        exp: '$P(\\ge 1G) = 1 - \\dfrac{C^4_3}{C^7_3} = 1 - \\dfrac{4}{35} = \\dfrac{31}{35}$.'
+      },
+      {
+        id: 'mc_2011', hint: 'Exclude the $6$ doubles $(1,1), \\dots, (6,6)$ to get $30$ outcomes, and count those summing to $8$ without $(4,4)$.', year: 'HKCEE 2011 P2 Q34', exam: 'hkcee', cat: 'conditional',
+        q: 'Two fair dice are thrown. Given that the two numbers shown are different, find the probability that their sum is $8$.',
+        options: ['$\\frac{5}{36}$', '$\\frac{2}{15}$', '$\\frac{1}{6}$', '$\\frac{1}{9}$'],
+        ans: 1,
+        exp: 'Different outcomes $= 36 - 6 = 30$. Sum $= 8$ with different dice: $(2,6), (3,5), (5,3), (6,2)$ ($4$ pairs). $P = \\dfrac{4}{30} = \\dfrac{2}{15}$.'
+      },
+
+      // HKDSE 2012 - 2026
+      {
+        id: 'mc_2012', hint: 'Bundle the $2$ girls together as $1$ unit ($6$ units total $\\to 6! \\times 2!$) and divide by $7!$.', year: 'HKDSE 2012 P2 Q43', exam: 'hkdse', cat: 'counting',
+        q: 'A queue is formed by $5$ boys and $2$ girls at random. Find the probability that the two girls stand next to each other.',
+        options: ['$\\frac{1}{7}$', '$\\frac{2}{7}$', '$\\frac{5}{7}$', '$\\frac{1}{21}$'],
+        ans: 1,
+        exp: '$P = \\dfrac{6! \\times 2!}{7!} = \\dfrac{2}{7}$.'
+      },
+      {
+        id: 'mc_2013', hint: 'At most $1$ green ball means either $(0G, 3R)$ or $(1G, 2R)$. Divide $C^6_3 + C^6_2 C^4_1$ by $C^{10}_3$.', year: 'HKDSE 2013 P2 Q43', exam: 'hkdse', cat: 'counting',
+        q: 'There are $6$ red balls and $4$ green balls in a bag. If $3$ balls are drawn simultaneously at random, find the probability that at most $1$ green ball is drawn.',
+        options: ['$\\frac{1}{6}$', '$\\frac{1}{2}$', '$\\frac{2}{3}$', '$\\frac{5}{6}$'],
+        ans: 2,
+        exp: '$P(0G \\text{ or } 1G) = \\dfrac{C^6_3 + C^6_2 C^4_1}{C^{10}_3} = \\dfrac{20 + 60}{120} = \\dfrac{80}{120} = \\dfrac{2}{3}$.'
+      },
+      {
+        id: 'mc_2014', hint: 'Use the Law of Total Probability: $\\frac{1}{2} P(R \\mid P) + \\frac{1}{2} P(R \\mid Q)$.', year: 'HKDSE 2014 P2 Q43', exam: 'hkdse', cat: 'conditional',
+        q: 'Bag $P$ contains $2$ red and $3$ white balls; Bag $Q$ contains $4$ red and $1$ white ball. A bag is chosen at random and a ball is drawn from it. Find the probability that a red ball is drawn.',
+        options: ['$\\frac{3}{5}$', '$\\frac{6}{25}$', '$\\frac{1}{2}$', '$\\frac{2}{5}$'],
+        ans: 0,
+        exp: '$P(R) = \\dfrac{1}{2}\\left(\\dfrac{2}{5}\\right) + \\dfrac{1}{2}\\left(\\dfrac{4}{5}\\right) = \\dfrac{3}{5}$.'
+      },
+      {
+        id: 'mc_2015', hint: 'More girls than boys in a team of $4$ means $(3G, 1B)$ or $(4G, 0B)$. Divide $C^{15}_3 C^{12}_1 + C^{15}_4$ by $C^{27}_4$.', year: 'HKDSE 2015 P2 Q44', exam: 'hkdse', cat: 'counting',
+        q: 'In a class, there are $12$ boys and $15$ girls. If $4$ students are selected at random to form a team, find the probability that there are more girls than boys in the team.',
+        options: ['$\\frac{13}{39}$', '$\\frac{21}{39}$', '$\\frac{195}{351}$', '$\\frac{143}{351}$'],
+        ans: 2,
+        exp: 'More girls than boys means $(3G, 1B)$ or $(4G, 0B)$: $P = \\dfrac{C^{15}_3 C^{12}_1 + C^{15}_4}{C^{27}_4} = \\dfrac{455(12) + 1365}{17550} = \\dfrac{6825}{17550} = \\dfrac{195}{351} = \\dfrac{5}{9}$.'
+      },
+      {
+        id: 'mc_2016', hint: 'First find $P(A \\cap B) = P(B)P(A \\mid B)$, then substitute into $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.', year: 'HKDSE 2016 P2 Q44', exam: 'hkdse', cat: 'conditional',
+        q: 'If $A$ and $B$ are two events such that $P(A) = 0.6$, $P(B) = 0.5$, and $P(A \\mid B) = 0.4$, find $P(A \\cup B)$.',
+        options: ['$0.80$', '$0.90$', '$0.86$', '$0.70$'],
+        ans: 1,
+        exp: '$P(A \\cap B) = P(B)P(A \\mid B) = 0.5 \\times 0.4 = 0.20$. Thus $P(A \\cup B) = 0.6 + 0.5 - 0.2 = 0.90$.'
+      },
+      {
+        id: 'mc_2017', hint: 'Arrange the $5$ boys first ($5!$), then insert the $3$ girls into $3$ of the $6$ resulting gaps ($P^6_3$).', year: 'HKDSE 2017 P2 Q44', exam: 'hkdse', cat: 'counting',
+        q: '$5$ boys and $3$ girls sit in a row at random. Find the probability that no two girls sit next to each other.',
+        options: ['$\\frac{5}{14}$', '$\\frac{3}{28}$', '$\\frac{1}{7}$', '$\\frac{15}{56}$'],
+        ans: 0,
+        exp: '$P = \\dfrac{5! \\times P^6_3}{8!} = \\dfrac{6 \\times 5 \\times 4}{8 \\times 7 \\times 6} = \\dfrac{5}{14}$.'
+      },
+      {
+        id: 'mc_2018', hint: 'Use the complement: more than $3$ draws are needed only if the first $3$ balls drawn are all yellow.', year: 'HKDSE 2018 P2 Q44', exam: 'hkdse', cat: 'conditional',
+        q: 'A box contains $5$ red balls and $3$ yellow balls. Balls are drawn one by one without replacement until a red ball is drawn. Find the probability that at most $3$ draws are needed.',
+        options: ['$\\frac{55}{56}$', '$\\frac{1}{56}$', '$\\frac{5}{8}$', '$\\frac{15}{28}$'],
+        ans: 0,
+        exp: 'More than $3$ draws are needed only if the first $3$ balls are all yellow: $P(>3) = \\dfrac{3}{8} \\times \\dfrac{2}{7} \\times \\dfrac{1}{6} = \\dfrac{1}{56}$. Thus $P(\\le 3) = 1 - \\dfrac{1}{56} = \\dfrac{55}{56}$.'
+      },
+      {
+        id: 'mc_2019', hint: 'A $5$-digit number using $\\{0,1,2,3,4\\}$ cannot start with $0$, and is divisible by $5$ only if it ends with $0$.', year: 'HKDSE 2019 P2 Q43', exam: 'hkdse', cat: 'counting',
+        q: 'A $5$-digit number is formed at random using the digits $0, 1, 2, 3, 4$ without repetition. Find the probability that the number is divisible by $5$.',
+        options: ['$\\frac{1}{5}$', '$\\frac{1}{4}$', '$\\frac{3}{16}$', '$\\frac{2}{5}$'],
+        ans: 1,
+        exp: 'Total $5$-digit numbers (leading digit $\\neq 0$) $= 4 \\times 4! = 96$. Divisible by $5$ means ending in $0$ ($4! = 24$ ways). Thus $P = \\dfrac{24}{96} = \\dfrac{1}{4}$.'
+      },
+      {
+        id: 'mc_2020', hint: 'Sum the infinite geometric series $\\frac{1}{6} + (\\frac{5}{6})^2(\\frac{1}{6}) + (\\frac{5}{6})^4(\\frac{1}{6}) + \\dots$ using $\\dfrac{a}{1-r}$.', year: 'HKDSE 2020 P2 Q44', exam: 'hkdse', cat: 'conditional',
+        q: 'John and Mary take turns throwing a fair die, with John throwing first. The first person to get a "$6$" wins. Find the probability that John wins.',
+        options: ['$\\frac{1}{2}$', '$\\frac{6}{11}$', '$\\frac{5}{11}$', '$\\frac{6}{36}$'],
+        ans: 1,
+        exp: '$P(\\text{John}) = \\dfrac{1/6}{1 - (5/6)^2} = \\dfrac{1/6}{11/36} = \\dfrac{6}{11}$.'
+      },
+      {
+        id: 'mc_2021', hint: 'Arrange the $5$ Science books first ($5!$), then place the $3$ Maths books into $3$ of the $6$ gaps ($P^6_3$).', year: 'HKDSE 2021 P2 Q44', exam: 'hkdse', cat: 'counting',
+        q: 'There are $8$ distinct books on a shelf, of which $3$ are Mathematics books and $5$ are Science books. If the books are arranged at random, find the probability that all $3$ Mathematics books are separated.',
+        options: ['$\\frac{5}{14}$', '$\\frac{3}{28}$', '$\\frac{1}{2}$', '$\\frac{10}{21}$'],
+        ans: 0,
+        exp: 'Arrange $5$ Science books ($5!$), insert $3$ Maths books into $6$ gaps ($P^6_3$): $P = \\dfrac{5! \\times P^6_3}{8!} = \\dfrac{5}{14}$.'
+      },
+      {
+        id: 'mc_2022', hint: 'The two semicircles of diameter $4\\text{ cm}$ combine into one full circle of radius $2\\text{ cm}$ inside a $4 \\times 4$ square.', year: 'HKDSE 2022 P2 Q44', exam: 'hkdse', cat: 'geometric',
+        q: 'In the figure, a square $ABCD$ of side $4\\text{ cm}$ contains two semicircles on $AB$ and $CD$ as diameters. Find the probability that a random point inside the square lies in the unshaded region.',
+        svg: `<svg viewBox="0 0 120 120" class="w-24 h-24 rounded-lg bg-slate-50 dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
+          <rect x="14" y="14" width="92" height="92" fill="#ffffff" class="dark:fill-slate-900" stroke="#4f46e5" stroke-width="1.8" />
+          <path d="M 14 14 A 46 46 0 0 1 14 106 Z" fill="#6366f1" fill-opacity="0.35" stroke="#4f46e5" stroke-width="1.5" />
+          <path d="M 106 14 A 46 46 0 0 0 106 106 Z" fill="#6366f1" fill-opacity="0.35" stroke="#4f46e5" stroke-width="1.5" />
+        </svg>`,
+        options: ['$\\frac{\\pi}{4}$', '$1 - \\frac{\\pi}{4}$', '$1 - \\frac{\\pi}{2}$', '$\\frac{\\pi}{8}$'],
+        ans: 1,
+        exp: 'Two semicircles of radius $2$ form $1$ full circle of area $\\pi(2^2) = 4\\pi$. Square area $= 16$. Unshaded probability $= 1 - \\dfrac{4\\pi}{16} = 1 - \\dfrac{\\pi}{4}$.'
+      },
+      {
+        id: 'mc_2023', hint: "Fix Ken in one of the $3$-person teams; count how many of the $5$ remaining slots belong to Ken's team.", year: 'HKDSE 2023 P2 Q43', exam: 'hkdse', cat: 'counting',
+        q: 'A group of $6$ people is divided equally into two teams of $3$ at random. Find the probability that two specific people, Ken and Leo, are in the same team.',
+        options: ['$\\frac{1}{5}$', '$\\frac{2}{5}$', '$\\frac{3}{5}$', '$\\frac{1}{2}$'],
+        ans: 1,
+        exp: 'Once Ken is placed in a team of $3$, there are $2$ remaining slots in his team out of $5$ remaining people: $P = \\dfrac{2}{5}$.'
+      },
+      {
+        id: 'mc_2024', hint: 'Find the total number of different-colour pairs $C^9_2 - (C^4_2 + C^3_2 + C^2_2)$ as the reduced denominator.', year: 'HKDSE 2024 P2 Q44', exam: 'hkdse', cat: 'conditional',
+        q: 'A bag contains $4$ red, $3$ blue, and $2$ green balls. Two balls are drawn without replacement. Given that the two balls have different colours, find the probability that one is red and one is blue.',
+        options: ['$\\frac{12}{26}$', '$\\frac{6}{13}$', '$\\frac{1}{3}$', '$\\frac{12}{36}$'],
+        ans: 1,
+        exp: 'Different colour pairs $= C^9_2 - (C^4_2 + C^3_2 + C^2_2) = 36 - (6 + 3 + 1) = 26$. Red & Blue pairs $= 4 \\times 3 = 12$. $P = \\dfrac{12}{26} = \\dfrac{6}{13}$.'
+      },
+      {
+        id: 'mc_2025', hint: 'Ignore the positions of the odd cards and look only at the $3! = 6$ relative orders of the even cards $\\{2, 4, 6\\}$.', year: 'HKDSE 2025 P2 Q44', exam: 'hkdse', cat: 'counting',
+        q: 'Seven cards numbered $1, 2, 3, 4, 5, 6, 7$ are arranged in a row at random. Find the probability that all even-numbered cards are in ascending order from left to right.',
+        options: ['$\\frac{1}{3}$', '$\\frac{1}{6}$', '$\\frac{1}{24}$', '$\\frac{3}{7}$'],
+        ans: 1,
+        exp: 'The $3$ even cards ($2, 4, 6$) have $3! = 6$ relative permutations, of which only $1$ is strictly ascending. Thus $P = \\dfrac{1}{3!} = \\dfrac{1}{6}$.'
+      },
+      {
+        id: 'mc_2026', hint: 'Sketch the $2 \\times 2$ square $[0,2]^2$ and find the area of the two corner triangles where $|x - y| > 1$.', year: 'HKDSE 2026 P2 Q43', exam: 'hkdse', cat: 'geometric',
+        q: 'Two numbers $x$ and $y$ are chosen independently and uniformly at random from the interval $[0, 2]$. Find the probability that $|x - y| \\le 1$.',
+        options: ['$\\frac{1}{4}$', '$\\frac{1}{2}$', '$\\frac{3}{4}$', '$\\frac{7}{8}$'],
+        ans: 2,
+        exp: 'Inside the $2 \\times 2$ square $[0,2]^2$ (area $4$), the regions $|x - y| > 1$ form two corner triangles each with legs $1$ (total area $2 \\times \\frac{1}{2} = 1$). Hence $P(|x - y| \\le 1) = \\dfrac{4 - 1}{4} = \\dfrac{3}{4}$.'
+      }
+    ];
+
+    let currentP2Filter = 'all';
+
+    function renderPaper2(filter = currentP2Filter) {
+      currentP2Filter = filter;
+      const container = document.getElementById('p2QuestionsContainer');
+      const filtered = paper2MCQs.filter(q => {
+        if (filter === 'all') return true;
+        if (filter === 'hkcee') return q.exam === 'hkcee';
+        if (filter === 'hkdse') return q.exam === 'hkdse';
+        return q.cat === filter;
+      });
+      container.innerHTML = filtered.map((q, idx) => renderQuizCard(q, `Q${idx + 1} • ${q.year}`)).join('');
+      typesetMath(container);
+    }
+
+    document.querySelectorAll('.p2-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.p2-filter-btn').forEach(b => {
+          b.className = 'p2-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        });
+        btn.className = 'p2-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white';
+        renderPaper2(btn.dataset.filter);
+      });
+    });
+
+        // Global Hint Button Toggle Handler
+    window.toggleHintBox = function(btn) {
+      const box = btn.nextElementSibling;
+      if (!box) return;
+      const isHidden = box.classList.toggle('hidden');
+      btn.textContent = isHidden ? '💡 Hint' : '💡 Hide Hint';
+      if (!isHidden) {
+        typesetMath(box);
+      }
+    };
+
+    // Global Quiz Answer Handler
+    window.handleQuizAnswer = function(qId, selectedIdx) {
+      let targetQ = null;
+      for (const list of Object.values(conceptChecks)) {
+        const found = list.find(item => item.id === qId);
+        if (found) { targetQ = found; break; }
+      }
+      if (!targetQ) {
+        targetQ = paper2MCQs.find(item => item.id === qId);
+      }
+      if (!targetQ) return;
+
+      quizAnswersState[qId] = {
+        selected: selectedIdx,
+        correct: selectedIdx === targetQ.ans
+      };
+
+      renderAllConceptChecks();
+      renderPaper2(currentP2Filter);
+      updateGlobalScoreUI();
+    };
+
+    document.getElementById('resetAllQuizzesBtn').addEventListener('click', () => {
+      Object.keys(quizAnswersState).forEach(k => delete quizAnswersState[k]);
+      renderAllConceptChecks();
+      renderPaper2(currentP2Filter);
+      updateGlobalScoreUI();
+    });
+
+    // -------------------------------------------------------------------------
+    // 13. INITIALIZE ALL COMPONENTS ON LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProbLab1();
+      updateProbLab2();
+      updateProbLab3();
+      renderProbLab4();
+      updateProbLab5();
+      renderAllConceptChecks();
+      renderPaper1('all');
+      renderPaper2('all');
+      updateGlobalScoreUI();
+      typesetMath();
+    });
+  </script>
+</body>
+</html>
